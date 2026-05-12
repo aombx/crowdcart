@@ -287,6 +287,41 @@ function fetchHeroStaticSettings() {
     });
 }
 
+function fetchBrandingSettings() {
+  if (!supabaseClient) {
+    return Promise.resolve(null);
+  }
+  return supabaseClient
+    .from('branding_settings')
+    .select('logo_url')
+    .eq('id', 1)
+    .maybeSingle()
+    .then(function (res) {
+      if (res.error) throw res.error;
+      return res.data;
+    });
+}
+
+function insertContactSubmission(payload) {
+  if (!supabaseClient) {
+    return Promise.reject(new Error('Supabase client unavailable'));
+  }
+  return supabaseClient
+    .from('contact_submissions')
+    .insert({
+      from_name: payload.from_name,
+      from_email: payload.from_email,
+      reason: payload.reason,
+      reason_label: payload.reason_label || null,
+      subject_line: payload.subject_line || null,
+      message: payload.message
+    })
+    .then(function (res) {
+      if (res.error) throw res.error;
+      return res.data;
+    });
+}
+
 function subscribeGroupBuys(callback) {
   return supabaseClient
     .channel('group_buys_changes')

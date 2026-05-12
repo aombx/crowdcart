@@ -1,0 +1,37 @@
+================================================================================
+EmailJS — create template "Crowdcart contact" (or any name)
+================================================================================
+
+To:   info@crowdcart.nl
+From: use your connected service default, or e.g. "Crowdcart website <noreply@yourdomain>"
+
+Subject (use Content field in EmailJS):
+  {{subject_line}}
+
+Content (HTML or plain text):
+
+  Reason: {{reason_label}} (code: {{reason}})
+
+  From: {{from_name}} <{{from_email}}>
+
+  Message:
+  {{message}}
+
+--------------------------------------------------------------------------------
+Reply-To (important)
+--------------------------------------------------------------------------------
+In the EmailJS template editor, set "Reply To" / "Reply email" to:
+  {{from_email}}
+so you can hit Reply in Outlook and write to the visitor.
+
+--------------------------------------------------------------------------------
+Template parameters (must match exactly — sent from js/contact.js)
+--------------------------------------------------------------------------------
+  subject_line
+  reason           (general | product_request)
+  reason_label
+  from_name
+  from_email
+  message
+
+================================================================================

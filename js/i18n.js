@@ -28,7 +28,7 @@
       how: {
         title: 'How It Works', subtitle: 'From community picks to pickup — four simple steps.',
         s1t: 'Community Picks the Products',
-        s1p: 'We listen to our community before every group buy and select the products you actually want. Have a suggestion? Use our <a href="contact.html" class="step-desc-link">contact page</a> to request products for future group buys.',
+        s1p: 'We listen to our community before every group buy and select the products you actually want. Have a suggestion? Use our <a href="contact.html?reason=product_request" class="step-desc-link">contact page</a> to request products for future group buys.',
         s2t: 'Join the Group Buy',
         s2p: 'Found something you like? Place your order and join the group buy. Every order helps move the group closer to the minimum order amount.',
         s3t: 'Minimum Order Reached',
@@ -48,11 +48,15 @@
       },
       contact: {
         title: 'Get in Touch', subtitle: 'Have a question, suggestion, or want to partner with us? We\'d love to hear from you.',
-        name: 'Your Name', email: 'Your Email', message: 'Message', send: 'Send Message', sending: 'Sending...',
+        name: 'Your Name', email: 'Your Email', reason_label: 'Reason for contact', message: 'Message', send: 'Send Message', sending: 'Sending...',
+        reason_general: 'General question', reason_product: 'Product request',
         ph_name: 'Jan de Vries', ph_email: 'jan@example.com', ph_message: 'Tell us what\'s on your mind...',
-        not_configured: 'Contact form is not yet configured. Please email us directly at info@crowdcart.nl',
+        ph_message_product: 'Please tell us which product you would like to see, which brand you prefer for this product, and which store in your home country you would buy it from. Also let us know approximately how much you would be willing to pay.',
+        not_configured: 'Could not send: add EmailJS keys in js/contact.js or create the contact_submissions table in Supabase. You can still email info@crowdcart.nl.',
         sent_ok: 'Message sent successfully! We\'ll get back to you soon.',
-        send_fail: 'Failed to send message. Please email us directly at info@crowdcart.nl'
+        send_fail: 'Failed to send message. Please email us directly at info@crowdcart.nl',
+        too_fast: 'Please wait a few seconds on this page before sending.',
+        rate_limited: 'Too many messages sent from this browser recently. Try again later or email info@crowdcart.nl directly.'
       },
       footer: {
         tagline: 'Your Community. Your Products. One Shared Shipment.', quick: 'Quick Links', account: 'Account', contact_h: 'Contact',
@@ -170,7 +174,7 @@
       how: {
         title: 'Hogyan működik', subtitle: 'Négy lépés a közösségi választástól az átvételig.',
         s1t: 'A közösség választja a termékeket',
-        s1p: 'Minden közös vásárlás előtt meghallgatjuk a közösséget, és a valóban kívánt termékeket választjuk. Van javaslatod? A <a href="contact.html" class="step-desc-link">kapcsolat</a> oldalon kérhetsz termékeket a közelgő vásárlásokhoz.',
+        s1p: 'Minden közös vásárlás előtt meghallgatjuk a közösséget, és a valóban kívánt termékeket választjuk. Van javaslatod? A <a href="contact.html?reason=product_request" class="step-desc-link">kapcsolat</a> oldalon kérhetsz termékeket a közelgő vásárlásokhoz.',
         s2t: 'Csatlakozz a közös vásárláshoz',
         s2p: 'Találtál valamit? Add le a rendelésed, és csatlakozz a közös vásárláshoz. Minden rendelés közelebb visz a minimális összeghez.',
         s3t: 'Elértük a minimum rendelést',
@@ -190,11 +194,15 @@
       },
       contact: {
         title: 'Írj nekünk', subtitle: 'Kérdésed, ötleted van, vagy partnerséget szeretnél? Szívesen hallunk felőled.',
-        name: 'Neved', email: 'E-mail címed', message: 'Üzenet', send: 'Üzenet küldése', sending: 'Küldés...',
+        name: 'Neved', email: 'E-mail címed', reason_label: 'Miért írsz', message: 'Üzenet', send: 'Üzenet küldése', sending: 'Küldés...',
+        reason_general: 'Általános kérdés', reason_product: 'Termékigény',
         ph_name: 'Kovács János', ph_email: 'pelda@email.hu', ph_message: 'Írd le, miben segíthetünk...',
-        not_configured: 'Az űrlap még nincs beállítva. Írj közvetlenül: info@crowdcart.nl',
+        ph_message_product: 'Írd meg, melyik terméket szeretnéd látni, melyik márkát részesíted előnyben ehhez a termékhez, és melyik boltban vennéd meg az otthoni országodban. Kérjük, jelezd nagyjából mennyit lennél hajlandó fizetni érte.',
+        not_configured: 'Nem küldhető: állítsd be az EmailJS kulcsokat a js/contact.js-ben, vagy hozd létre a contact_submissions táblát a Supabase-ban. Írhatsz közvetlenül: info@crowdcart.nl',
         sent_ok: 'Üzenet elküldve! Hamarosan jelentkezünk.',
-        send_fail: 'Nem sikerült elküldeni. Írj közvetlenül: info@crowdcart.nl'
+        send_fail: 'Nem sikerült elküldeni. Írj közvetlenül: info@crowdcart.nl',
+        too_fast: 'Várj néhány másodpercet az oldalon, mielőtt küldesz.',
+        rate_limited: 'Túl sok üzenet érkezett erről a böngészőből. Próbáld később, vagy írj közvetlenül: info@crowdcart.nl'
       },
       footer: {
         tagline: 'A közösséged. A termékeid. Egy közös szállítmány.', quick: 'Gyors linkek', account: 'Fiók', contact_h: 'Kapcsolat',
@@ -312,7 +320,7 @@
       how: {
         title: 'Cum funcționează', subtitle: 'Patru pași de la alegerea comunității până la ridicare.',
         s1t: 'Comunitatea alege produsele',
-        s1p: 'Ascultăm comunitatea înainte de fiecare achiziție și selectăm produsele de care ai nevoie. Sugestii? Folosește <a href="contact.html" class="step-desc-link">pagina de contact</a> pentru a cere produse la achizițiile viitoare.',
+        s1p: 'Ascultăm comunitatea înainte de fiecare achiziție și selectăm produsele de care ai nevoie. Sugestii? Folosește <a href="contact.html?reason=product_request" class="step-desc-link">pagina de contact</a> pentru a cere produse la achizițiile viitoare.',
         s2t: 'Alătură-te achiziției grup',
         s2p: 'Ți-a plăcut ceva? Plasează comanda și alătură-te. Fiecare comandă aduce grupul mai aproape de pragul minim.',
         s3t: 'Prag minim atins',
@@ -332,11 +340,15 @@
       },
       contact: {
         title: 'Scrie-ne', subtitle: 'Ai o întrebare, o sugestie sau vrei un parteneriat? Ne bucurăm să te auzim.',
-        name: 'Numele tău', email: 'E-mailul tău', message: 'Mesaj', send: 'Trimite mesajul', sending: 'Se trimite...',
+        name: 'Numele tău', email: 'E-mailul tău', reason_label: 'Motivul contactării', message: 'Mesaj', send: 'Trimite mesajul', sending: 'Se trimite...',
+        reason_general: 'Întrebare generală', reason_product: 'Cerere produs',
         ph_name: 'Ion Popescu', ph_email: 'tu@exemplu.com', ph_message: 'Spune-ne ce ai în minte...',
-        not_configured: 'Formularul nu e configurat. Scrie la info@crowdcart.nl',
+        ph_message_product: 'Spune-ne ce produs ai vrea să vezi, ce marcă preferi pentru acest produs și din ce magazin din țara ta l-ai cumpăra. Spune-ne și aproximativ cât ai fi dispus să plătești.',
+        not_configured: 'Nu se poate trimite: configurează EmailJS în js/contact.js sau creează tabelul contact_submissions în Supabase. Poți scrie la info@crowdcart.nl',
         sent_ok: 'Mesaj trimis! Te contactăm în curând.',
-        send_fail: 'Trimiterea a eșuat. Scrie la info@crowdcart.nl'
+        send_fail: 'Trimiterea a eșuat. Scrie la info@crowdcart.nl',
+        too_fast: 'Așteaptă câteva secunde pe această pagină înainte de trimitere.',
+        rate_limited: 'Prea multe mesaje trimise recent din acest browser. Încearcă mai târziu sau scrie la info@crowdcart.nl.'
       },
       footer: {
         tagline: 'Comunitatea ta. Produsele tale. O singură livrare comună.', quick: 'Linkuri rapide', account: 'Cont', contact_h: 'Contact',
@@ -454,7 +466,7 @@
       how: {
         title: 'Как работи', subtitle: 'Четири стъпки от избора на общността до получаване.',
         s1t: 'Общността избира продуктите',
-        s1p: 'Преди всяка групова поръчка слушаме общността и подбираме продуктите, които наистина искате. Имате предложение? Използвайте <a href="contact.html" class="step-desc-link">страницата за контакт</a>, за да заявите продукти за бъдещи поръчки.',
+        s1p: 'Преди всяка групова поръчка слушаме общността и подбираме продуктите, които наистина искате. Имате предложение? Използвайте <a href="contact.html?reason=product_request" class="step-desc-link">страницата за контакт</a>, за да заявите продукти за бъдещи поръчки.',
         s2t: 'Присъединете се към груповата поръчка',
         s2p: 'Хареса ли ви нещо? Направете поръчка и се присъединете. Всяка поръчка доближава групата до минималната сума.',
         s3t: 'Достигнат е минимумът',
@@ -474,11 +486,15 @@
       },
       contact: {
         title: 'Пиши ни', subtitle: 'Имаш въпрос, предложение или искаш партньорство? Ще се радваме да чуем те.',
-        name: 'Име', email: 'Имейл', message: 'Съобщение', send: 'Изпрати', sending: 'Изпращане...',
+        name: 'Име', email: 'Имейл', reason_label: 'Причина за контакт', message: 'Съобщение', send: 'Изпрати', sending: 'Изпращане...',
+        reason_general: 'Общ въпрос', reason_product: 'Заявка за продукт',
         ph_name: 'Иван Иванов', ph_email: 'ti@primer.bg', ph_message: 'Какво имаш предвид...',
-        not_configured: 'Формата не е настроена. Пиши на info@crowdcart.nl',
+        ph_message_product: 'Моля, кажете кой продукт бихте искали да видите, коя марка предпочитате за него и от кой магазин в родината ви бихте го купили. Посочете и приблизително колко бихте били готови да платите.',
+        not_configured: 'Не може да се изпрати: настрой EmailJS в js/contact.js или създай таблицата contact_submissions в Supabase. Пиши на info@crowdcart.nl',
         sent_ok: 'Съобщението е изпратено! Ще се свържем скоро.',
-        send_fail: 'Изпращането не успя. Пиши на info@crowdcart.nl'
+        send_fail: 'Изпращането не успя. Пиши на info@crowdcart.nl',
+        too_fast: 'Изчакай няколко секунди на страницата преди изпращане.',
+        rate_limited: 'Твърде много съобщения от този браузър наскоро. Опитай по-късно или пиши на info@crowdcart.nl.'
       },
       footer: {
         tagline: 'Твоята общност. Твоите продукти. Една споделена доставка.', quick: 'Бързи връзки', account: 'Акаунт', contact_h: 'Контакт',
@@ -670,6 +686,9 @@
       var key = el.getAttribute('data-i18n');
       if (key) el.textContent = t(key);
     });
+    if (typeof window.dispatchEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('crowdcart:i18n-applied'));
+    }
   }
 
   function syncLangSelect() {

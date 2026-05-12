@@ -13,7 +13,7 @@
 <body class="texture-overlay">
   <nav class="navbar" id="navbar">
     <div class="container nav-container">
-      <a href="index.html" class="nav-logo">Crowd<span>cart</span></a>
+      <a href="index.html" class="nav-logo crowdcart-logo crowdcart-logo--pending" aria-label="Crowdcart home"><img class="nav-logo-img crowdcart-logo-img" alt="" width="180" height="40" decoding="async" hidden /><span class="crowdcart-logo-fallback" aria-hidden="true">Crowd<span>cart</span></span></a>
       <div class="nav-cluster">
         <ul class="nav-links" id="navLinks">
           <li><a href="group-buys.html" data-i18n="nav.group_buys">Group Buys</a></li>
@@ -46,7 +46,13 @@
       <div class="container">
         <h1 class="section-title" data-i18n="contact.title">Get in Touch</h1>
         <p class="section-subtitle" data-i18n="contact.subtitle">Have a question, suggestion, or want to partner with us? We'd love to hear from you.</p>
-        <form class="contact-form" id="contactForm">
+        <form class="contact-form" id="contactForm" autocomplete="on">
+          <input type="hidden" name="reason_label" id="contact_reason_label" value="">
+          <input type="hidden" name="subject_line" id="contact_subject_line" value="">
+          <div class="contact-hp" aria-hidden="true">
+            <label for="contact_hp">Company</label>
+            <input type="text" id="contact_hp" tabindex="-1" autocomplete="off">
+          </div>
           <div class="form-group">
             <label for="from_name" data-i18n="contact.name">Your Name</label>
             <input type="text" id="from_name" name="from_name" required data-i18n-placeholder="contact.ph_name" placeholder="Jan de Vries">
@@ -56,8 +62,15 @@
             <input type="email" id="from_email" name="from_email" required data-i18n-placeholder="contact.ph_email" placeholder="jan@example.com">
           </div>
           <div class="form-group">
+            <label for="contact_reason" data-i18n="contact.reason_label">Reason</label>
+            <select id="contact_reason" name="reason" required>
+              <option value="general" data-i18n="contact.reason_general">General question</option>
+              <option value="product_request" data-i18n="contact.reason_product">Product request</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label for="message" data-i18n="contact.message">Message</label>
-            <textarea id="message" name="message" rows="5" required data-i18n-placeholder="contact.ph_message" placeholder="Tell us what's on your mind..."></textarea>
+            <textarea id="message" name="message" rows="5" required placeholder="Tell us what's on your mind..."></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-lg" id="contactSubmit" data-i18n="contact.send">Send Message</button>
           <div class="form-feedback" id="formFeedback"></div>
@@ -69,7 +82,7 @@
   <footer class="footer">
     <div class="container footer-content">
       <div class="footer-brand">
-        <span class="nav-logo">Crowd<span>cart</span></span>
+        <span class="nav-logo crowdcart-logo crowdcart-logo--pending" role="img" aria-label="Crowdcart"><img class="nav-logo-img crowdcart-logo-img" alt="" width="180" height="40" decoding="async" hidden /><span class="crowdcart-logo-fallback" aria-hidden="true">Crowd<span>cart</span></span></span>
         <p data-i18n="footer.tagline">Your Community. Your Products. One Shared Shipment.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/crowdcartnl/" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Crowdcart on Instagram">
@@ -107,7 +120,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="js/emailjs-config.js"></script>
   <script src="js/supabase.js"></script>
+  <script src="js/branding.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/account-menu.js"></script>
   <script src="js/contact.js"></script>

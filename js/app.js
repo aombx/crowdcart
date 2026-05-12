@@ -159,5 +159,9 @@
     crowdcartLoadPreviewGrid();
   }
 
+  if (typeof initCrowdcartHeroCarousel === 'function') {
+    initCrowdcartHeroCarousel();
+  }
+
   initSignupPopup();
 })();

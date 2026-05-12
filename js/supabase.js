@@ -256,6 +256,22 @@ function fetchBlogPost(slug) {
     });
 }
 
+function fetchHeroCarouselSlides() {
+  if (!supabaseClient) {
+    return Promise.resolve([]);
+  }
+  return supabaseClient
+    .from('hero_carousel_slides')
+    .select('id, title, subtitle, image_url, button_label, button_url, sort_order, created_at')
+    .eq('active', true)
+    .order('sort_order', { ascending: true })
+    .order('created_at', { ascending: true })
+    .then(function (res) {
+      if (res.error) throw res.error;
+      return res.data || [];
+    });
+}
+
 function subscribeGroupBuys(callback) {
   return supabaseClient
     .channel('group_buys_changes')

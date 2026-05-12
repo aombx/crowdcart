@@ -40,10 +40,54 @@
   </nav>
 
   <header class="hero" id="hero">
-    <div class="container hero-content">
-      <h1 data-i18n="hero.title">Your Community. Your Products. One Shared Shipment.</h1>
-      <p class="hero-subtitle" data-i18n="hero.subtitle">Missing products from home? Crowdcart brings expats together to group-import goods from Eastern Europe to the Netherlands — at a fraction of the cost.</p>
-      <a href="group-buys.html" class="btn btn-primary btn-lg" id="heroCta" data-i18n="hero.cta">Browse Group Buys</a>
+    <button
+      type="button"
+      class="hero-carousel-btn hero-carousel-btn--edge hero-carousel-btn--prev"
+      id="heroCarouselPrev"
+      data-i18n-aria="hero.carousel_prev"
+      aria-label="Previous slide"
+      hidden
+    >
+      <span aria-hidden="true">&#8249;</span>
+    </button>
+    <button
+      type="button"
+      class="hero-carousel-btn hero-carousel-btn--edge hero-carousel-btn--next"
+      id="heroCarouselNext"
+      data-i18n-aria="hero.carousel_next"
+      aria-label="Next slide"
+      hidden
+    >
+      <span aria-hidden="true">&#8250;</span>
+    </button>
+    <div
+      id="heroCarousel"
+      class="hero-carousel"
+      role="region"
+      aria-roledescription="carousel"
+      data-i18n-aria="hero.carousel_aria"
+      aria-label="Featured messages"
+    >
+      <div class="hero-carousel-viewport" id="heroCarouselViewport">
+        <div class="hero-carousel-track" id="heroCarouselTrack">
+          <article
+            class="hero-slide hero-slide--static"
+            id="heroSlideStatic"
+            role="group"
+            aria-roledescription="slide"
+            aria-labelledby="heroSlideStaticHeading"
+          >
+            <div class="hero-content hero-slide-inner">
+              <h1 id="heroSlideStaticHeading" data-i18n="hero.title">Your Community. Your Products. One Shared Shipment.</h1>
+              <p class="hero-subtitle" data-i18n="hero.subtitle">Missing products from home? Crowdcart brings expats together to group-import goods from Eastern Europe to the Netherlands — at a fraction of the cost.</p>
+              <a href="group-buys.html" class="btn btn-primary btn-lg" id="heroCta" data-i18n="hero.cta">Browse Group Buys</a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="hero-carousel-controls" id="heroCarouselControls" hidden>
+        <div class="hero-carousel-dots" id="heroCarouselDots" role="tablist" data-i18n-aria="hero.carousel_tablist" aria-label="Slides"></div>
+      </div>
     </div>
   </header>
 
@@ -172,6 +216,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/hero-carousel.js"></script>
   <script src="js/group-buys.js"></script>
   <script src="js/account-menu.js"></script>
   <script src="js/app.js"></script>

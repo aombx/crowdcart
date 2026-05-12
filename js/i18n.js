@@ -14,7 +14,12 @@
       hero: {
         title: 'Your Community. Your Products. One Shared Shipment.',
         subtitle: 'Missing products from home? Crowdcart brings expats together to group-import goods from Eastern Europe to the Netherlands — at a fraction of the cost.',
-        cta: 'Browse Group Buys'
+        cta: 'Browse Group Buys',
+        carousel_aria: 'Homepage highlights',
+        carousel_prev: 'Previous slide',
+        carousel_next: 'Next slide',
+        carousel_tablist: 'Slides',
+        carousel_dot: 'Go to slide {n}'
       },
       preview: {
         title: 'Active and Upcoming Group Buys', subtitle: 'Join a group buy from your home country and start saving',
@@ -151,7 +156,12 @@
       hero: {
         title: 'A közösséged. A termékeid. Egy közös szállítmány.',
         subtitle: 'Hiányoznak otthoni termékek? A Crowdcart összehozza a hollandiai expatokat, hogy közösen importáljanak Kelet-Európából — töredék áron.',
-        cta: 'Közös vásárlások böngészése'
+        cta: 'Közös vásárlások böngészése',
+        carousel_aria: 'Kezdőlap kiemelései',
+        carousel_prev: 'Előző dia',
+        carousel_next: 'Következő dia',
+        carousel_tablist: 'Diák',
+        carousel_dot: 'Ugrás a {n}. diára'
       },
       preview: {
         title: 'Aktív és Közelgő közös vásárlások', subtitle: 'Csatlakozz egy közös vásárláshoz az otthoni országod szerint és spórolj',
@@ -288,7 +298,12 @@
       hero: {
         title: 'Comunitatea ta. Produsele tale. O singură livrare comună.',
         subtitle: 'Îți lipsesc produsele de acasă? Crowdcart aduce expații din Olandă la achiziții comune din Europa de Est — la o fracțiune din preț.',
-        cta: 'Vezi achizițiile grup'
+        cta: 'Vezi achizițiile grup',
+        carousel_aria: 'Recomandări pe pagina principală',
+        carousel_prev: 'Diapozitivul anterior',
+        carousel_next: 'Diapozitivul următor',
+        carousel_tablist: 'Diapozitive',
+        carousel_dot: 'Mergi la diapozitivul {n}'
       },
       preview: {
         title: 'Achiziții grup Active și Viitoare', subtitle: 'Alătură-te unei achiziții după țara ta și începe să economisești',
@@ -425,7 +440,12 @@
       hero: {
         title: 'Твоята общност. Твоите продукти. Една споделена доставка.',
         subtitle: 'Липсват ти продукти от родината? Crowdcart събира експатите в Нидерландия за групов внос от Източна Европа — на част от цената.',
-        cta: 'Разгледай груповите поръчки'
+        cta: 'Разгледай груповите поръчки',
+        carousel_aria: 'Акценти от началната страница',
+        carousel_prev: 'Предишен слайд',
+        carousel_next: 'Следващ слайд',
+        carousel_tablist: 'Слайдове',
+        carousel_dot: 'Към слайд {n}'
       },
       preview: {
         title: 'Активни и Предстоящи групови поръчки', subtitle: 'Присъедини се според държавата си и започни да спестяваш',

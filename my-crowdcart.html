@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.my_crowdcart_title">My Crowdcart — Crowdcart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Literata:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body class="texture-overlay">
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">Crowd<span>cart</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" data-i18n-aria="nav.toggle_menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="group-buys.html" data-i18n="nav.group_buys">Group Buys</a></li>
+        <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        <li><a href="blog.html" data-i18n="blog.nav_link">Blog</a></li>
+        <li class="nav-lang-wrap">
+          <select id="crowdcartLang" class="nav-lang-select" data-i18n-aria="nav.lang_aria" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hu">Magyar</option>
+            <option value="ro">Română</option>
+            <option value="bg">Български</option>
+          </select>
+        </li>
+        <li class="nav-auth" id="navAuth">
+          <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav.log_in">Log in</a>
+          <a href="signup.html" class="btn btn-primary btn-sm" data-i18n="nav.sign_up">Sign up</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="my-crowdcart-page">
+    <div class="container">
+      <h1 class="section-title" data-i18n="my.title">My Crowdcart</h1>
+      <p class="section-subtitle" data-i18n="my.subtitle">Group buys you have joined, your items, and how close each buy is to the import threshold.</p>
+      <div class="joined-list" id="joinedList">
+        <p style="text-align:center;color:var(--color-text-muted)" data-i18n="my.loading">Loading...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="nav-logo">Crowd<span>cart</span></span>
+        <p data-i18n="footer.tagline">Your Community. Your Products. One Shared Shipment.</p>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer.quick">Quick Links</h4>
+        <a href="index.html#how-it-works" data-i18n="nav.how_it_works">How It Works</a>
+        <a href="group-buys.html" data-i18n="nav.group_buys">Group Buys</a>
+        <a href="blog.html" data-i18n="blog.nav_link">Blog</a>
+        <a href="contact.html" data-i18n="nav.contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer.account">Account</h4>
+        <a href="signup.html" data-i18n="nav.sign_up">Sign up</a>
+        <a href="login.html" data-i18n="nav.log_in">Log in</a>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer.contact_h">Contact</h4>
+        <a href="mailto:info@crowdcart.nl">info@crowdcart.nl</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p data-i18n="footer.rights">&copy; 2026 Crowdcart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/group-buys.js"></script>
+  <script src="js/account-menu.js"></script>
+  <script>
+    (function () {
+      var listEl = document.getElementById('joinedList');
+
+      function pt(key, vars) {
+        if (typeof window.CrowdcartI18n !== 'undefined' && window.CrowdcartI18n.t) {
+          return window.CrowdcartI18n.t(key, vars);
+        }
+        return key;
+      }
+
+      function groupOrdersByGroupBuy(orders) {
+        var map = {};
+        for (var i = 0; i < orders.length; i++) {
+          var o = orders[i];
+          var gid = o.group_buy_id;
+          if (!map[gid]) {
+            map[gid] = { group_buy: o.group_buys, orders: [], itemAgg: {} };
+          }
+          map[gid].orders.push(o);
+          var ois = o.order_items || [];
+          for (var j = 0; j < ois.length; j++) {
+            var line = ois[j];
+            var pid = line.product_id;
+            var pname = (line.products && line.products.name) ? line.products.name : 'Product';
+            if (!map[gid].itemAgg[pid]) {
+              map[gid].itemAgg[pid] = { name: pname, qty: 0, unit: Number(line.unit_price) };
+            }
+            map[gid].itemAgg[pid].qty += line.quantity;
+          }
+        }
+        var out = [];
+        for (var k in map) {
+          if (!Object.prototype.hasOwnProperty.call(map, k)) continue;
+          var block = map[k];
+          var itemList = [];
+          for (var p in block.itemAgg) {
+            if (!Object.prototype.hasOwnProperty.call(block.itemAgg, p)) continue;
+            itemList.push(block.itemAgg[p]);
+          }
+          var totalSpent = 0;
+          for (var z = 0; z < block.orders.length; z++) {
+            totalSpent += Number(block.orders[z].total_amount);
+          }
+          out.push({ group_buy: block.group_buy, items: itemList, orders: block.orders, totalSpent: totalSpent });
+        }
+        out.sort(function (a, b) {
+          var ta = 0;
+          var tb = 0;
+          for (var ia = 0; ia < a.orders.length; ia++) {
+            ta = Math.max(ta, new Date(a.orders[ia].created_at).getTime());
+          }
+          for (var ib = 0; ib < b.orders.length; ib++) {
+            tb = Math.max(tb, new Date(b.orders[ib].created_at).getTime());
+          }
+          return tb - ta;
+        });
+        return out;
+      }
+
+      function orderStatusLabel(order, gbStatus) {
+        var s = order.status;
+        if (s === 'reserved' && gbStatus === 'completed') return 'confirmed';
+        return s;
+      }
+
+      function renderJoinedCard(block, contributorBadge) {
+        var gb = block.group_buy;
+        if (!gb) return '';
+
+        var thresh = Number(gb.threshold_amount);
+        var cur = Number(gb.current_amount);
+        var pct = thresh > 0 ? Math.min(100, Math.round((cur / thresh) * 100)) : 0;
+        var remaining = Math.max(0, thresh - cur);
+        var almostClass = pct >= 75 ? ' almost' : '';
+        var gbStatus = gb.status || '';
+
+        var itemsHtml = '';
+        for (var i = 0; i < block.items.length; i++) {
+          var it = block.items[i];
+          var lineTot = it.qty * it.unit;
+          itemsHtml +=
+            '<div class="joined-item-row">' +
+              '<div><span class="joined-item-name">' + escapeHtml(it.name) + '</span>' +
+              '<span class="joined-item-qty"> &times; ' + it.qty + '</span></div>' +
+              '<span class="joined-item-line-total">' + formatEur(lineTot) + '</span>' +
+            '</div>';
+        }
+
+        var ordersHtml = '';
+        for (var j = 0; j < block.orders.length; j++) {
+          var ord = block.orders[j];
+          var d = new Date(ord.created_at).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' });
+          var lbl = orderStatusLabel(ord, gbStatus);
+          ordersHtml +=
+            '<div class="joined-item-row">' +
+              '<span class="joined-item-qty">' + escapeHtml(pt('my.order_dot')) + ' ' + d + '</span>' +
+              '<span><span class="status-badge ' + lbl + '">' + escapeHtml(lbl) + '</span> ' +
+              '<span class="joined-item-line-total">' + formatEur(ord.total_amount) + '</span></span>' +
+            '</div>';
+        }
+
+        var pickupMc = groupBuyPickupLocation(gb);
+        var remainingHtml = remaining > 0
+          ? '<p class="urgency-text">' + pt('my.until_ship', { amount: formatEur(remaining), place: escapeHtml(pickupMc) }) + '</p>'
+          : '<p class="urgency-text" style="color:var(--color-success)">' + escapeHtml(pt('my.threshold_done')) + '</p>';
+        var contributorsJoined = renderContributorStack(contributorBadge || null);
+
+        return '<article class="joined-card">' +
+          '<div class="joined-card-header">' +
+            '<div>' +
+              (typeof renderGroupBuyMetaLabels === 'function' ? renderGroupBuyMetaLabels(gb) : '<span class="card-country">' + escapeHtml(gb.country) + '</span>') +
+              '<h2>' + escapeHtml(gb.title) + '</h2>' +
+              '<p class="joined-card-meta">' + escapeHtml(pt('my.gb_status')) + ' <strong>' + escapeHtml(gbStatus) + '</strong></p>' +
+            '</div>' +
+            '<div class="joined-your-total">' + escapeHtml(pt('my.your_total')) + '<br>' + formatEur(block.totalSpent) + '</div>' +
+          '</div>' +
+          '<div class="detail-progress" style="max-width:none;margin:0">' +
+            '<div class="progress-bar"><div class="progress-fill' + almostClass + '" style="width:' + pct + '%"></div></div>' +
+            '<div class="progress-info">' +
+              '<span class="progress-amount">' + formatEur(cur) + ' / ' + formatEur(thresh) + '</span>' +
+              '<span>' + pct + '%</span>' +
+            '</div>' +
+            contributorsJoined +
+            remainingHtml +
+            '<p class="countdown-inline" data-deadline="' + gb.deadline + '">' + renderCountdownText(gb.deadline) + '</p>' +
+          '</div>' +
+          '<div class="joined-items">' +
+            '<h3>' + escapeHtml(pt('my.items')) + '</h3>' +
+            itemsHtml +
+          '</div>' +
+          '<div class="joined-items">' +
+            '<h3>' + escapeHtml(pt('my.orders')) + '</h3>' +
+            ordersHtml +
+          '</div>' +
+          '<div class="joined-card-actions">' +
+            '<a href="group-buy.html?id=' + gb.id + '" class="btn btn-outline btn-sm">' + escapeHtml(pt('my.view_gb')) + '</a>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function loadMine() {
+        listEl.innerHTML = '<p style="text-align:center;color:var(--color-text-muted)">' + escapeHtml(pt('my.loading')) + '</p>';
+        fetchUserOrdersDetailed().then(function (orders) {
+          if (orders.length === 0) {
+            listEl.innerHTML =
+              '<div class="empty-state">' +
+                '<h3>' + escapeHtml(pt('my.empty_title')) + '</h3>' +
+                '<p>' + escapeHtml(pt('my.empty_text')) + '</p>' +
+                '<p style="margin-top:16px"><a href="group-buys.html" class="btn btn-primary btn-sm">' + escapeHtml(pt('my.browse')) + '</a></p>' +
+              '</div>';
+            return;
+          }
+
+          var grouped = groupOrdersByGroupBuy(orders);
+          var gbIds = grouped.map(function (g) { return g.group_buy.id; });
+          fetchContributorBadges(gbIds).catch(function () { return {}; }).then(function (map) {
+            listEl.innerHTML = grouped.map(function (block) {
+              return renderJoinedCard(block, map[block.group_buy.id]);
+            }).join('');
+            startCardCountdowns();
+          });
+        }).catch(function (err) {
+          console.error(err);
+          listEl.innerHTML = '<div class="empty-state"><p>' + escapeHtml(pt('my.err')) + '</p></div>';
+        });
+      }
+
+      window.addEventListener('crowdcart:locale', function () {
+        if (typeof CrowdcartI18n !== 'undefined') CrowdcartI18n.applyDocument();
+        getSession().then(function (session) {
+          if (session) loadMine();
+        });
+      });
+
+      getSession().then(function (session) {
+        if (!session) {
+          window.location.href = 'login.html';
+          return;
+        }
+        if (typeof CrowdcartI18n === 'undefined') {
+          loadMine();
+        }
+      });
+    })();
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

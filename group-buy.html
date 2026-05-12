@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Buy — Crowdcart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Literata:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body class="texture-overlay">
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">Crowd<span>cart</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" data-i18n-aria="nav.toggle_menu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="group-buys.html" data-i18n="nav.group_buys">Group Buys</a></li>
+        <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        <li><a href="blog.html" data-i18n="blog.nav_link">Blog</a></li>
+        <li class="nav-lang-wrap">
+          <select id="crowdcartLang" class="nav-lang-select" data-i18n-aria="nav.lang_aria" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hu">Magyar</option>
+            <option value="ro">Română</option>
+            <option value="bg">Български</option>
+          </select>
+        </li>
+        <li class="nav-auth" id="navAuth">
+          <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav.log_in">Log in</a>
+          <a href="signup.html" class="btn btn-primary btn-sm" data-i18n="nav.sign_up">Sign up</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="detail-page">
+    <div class="container">
+      <div class="detail-header" id="detailHeader">
+        <p style="padding:40px 0;color:var(--color-text-muted)" data-i18n="gb_detail.loading">Loading group buy...</p>
+      </div>
+
+      <div class="detail-layout">
+        <div class="product-section">
+          <h2 data-i18n="gb_detail.products">Products</h2>
+          <div class="product-grid" id="productGrid">
+            <p style="color:var(--color-text-muted)" data-i18n="gb_detail.loading_products">Loading products...</p>
+          </div>
+        </div>
+
+        <div class="cart-section">
+          <h2><span data-i18n="gb_detail.cart">Your Cart</span> <span class="cart-count" id="cartCount">0 items</span></h2>
+          <p class="cart-empty" id="cartEmpty" data-i18n="gb_detail.cart_empty">Your cart is empty. Add products to get started!</p>
+          <div class="cart-items" id="cartItems"></div>
+          <hr class="cart-divider">
+          <div class="cart-total">
+            <span data-i18n="gb_detail.total">Total</span>
+            <span id="cartTotal">&euro;0,00</span>
+          </div>
+          <p id="cartLockMessage" class="cart-lock-message" hidden></p>
+          <button type="button" class="btn btn-primary btn-lg" id="placeOrderBtn" disabled style="width:100%" data-i18n="gb_detail.place_order">Place Order</button>
+          <div class="form-feedback" id="orderFeedback"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/group-buys.js"></script>
+  <script src="js/group-buy-detail.js"></script>
+  <script src="js/account-menu.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var gbId = params.get('id');
+      if (!gbId) { window.location.href = 'group-buys.html'; return; }
+
+      function pt(key, vars) {
+        if (typeof window.CrowdcartI18n !== 'undefined' && window.CrowdcartI18n.t) {
+          return window.CrowdcartI18n.t(key, vars);
+        }
+        return key;
+      }
+
+      var headerEl = document.getElementById('detailHeader');
+      var productGrid = document.getElementById('productGrid');
+      var placeBtn = document.getElementById('placeOrderBtn');
+      var feedback = document.getElementById('orderFeedback');
+      var currentGb = null;
+      var lastContributorBadge = null;
+      var lastProducts = null;
+      var orderPlaced = false;
+      var lastAppliedLocked = null;
+
+      function isGbLocked() {
+        return typeof groupBuyIsLocked === 'function' && currentGb && groupBuyIsLocked(currentGb);
+      }
+
+      function updateCartLockMessage(locked) {
+        var el = document.getElementById('cartLockMessage');
+        if (!el) return;
+        if (locked) {
+          el.textContent = pt('gb_detail.cart_locked');
+          el.hidden = false;
+        } else {
+          el.textContent = '';
+          el.hidden = true;
+        }
+      }
+
+      function renderHeader(gb, contributorBadge) {
+        currentGb = gb;
+        lastContributorBadge = contributorBadge || null;
+        var pct = gb.threshold_amount > 0
+          ? Math.min(100, Math.round((gb.current_amount / gb.threshold_amount) * 100))
+          : 0;
+        var remaining = Math.max(0, gb.threshold_amount - gb.current_amount);
+        var almostClass = pct >= 75 ? ' almost' : '';
+        var pickup = groupBuyPickupLocation(gb);
+        var headerLocked = typeof groupBuyIsLocked === 'function' && groupBuyIsLocked(gb);
+        var urgency = headerLocked
+          ? ''
+          : (remaining > 0
+            ? '<p class="urgency-text">' + pt('gb_detail.until_ship', { amount: formatEur(remaining), place: escapeHtml(pickup) }) + '</p>'
+            : '<p class="urgency-text" style="color:var(--color-success)">' + escapeHtml(pt('gb_detail.threshold_ok')) + '</p>');
+        var contributors = headerLocked ? '' : renderContributorStack(contributorBadge || null);
+
+        var opensBanner = '';
+        var opensRaw = typeof groupBuyOpensAtRaw === 'function' ? groupBuyOpensAtRaw(gb) : gb.opens_at;
+        if (opensRaw != null && opensRaw !== '' && headerLocked) {
+          opensBanner =
+            '<div class="detail-opens-banner detail-opens-banner--upcoming">' +
+              '<span class="group-buy-opens-icon" aria-hidden="true">&#128274;</span>' +
+              '<div class="group-buy-opens-text">' +
+                '<strong class="group-buy-opens-label">' + escapeHtml(pt('gb_card.opens_soon_banner')) + '</strong>' +
+                '<p class="detail-opens-countdown countdown-opens" data-opens-at="' + escapeHtml(String(opensRaw)) + '">' +
+                  (typeof renderOpensCountdownText === 'function' ? renderOpensCountdownText(opensRaw) : '') +
+                '</p>' +
+              '</div>' +
+            '</div>';
+        }
+
+        var deadlineRow = headerLocked
+          ? ''
+          : '<p class="countdown-inline" data-deadline="' + gb.deadline + '">' + renderCountdownText(gb.deadline) + '</p>';
+
+        headerEl.innerHTML =
+          (typeof renderGroupBuyMetaLabels === 'function' ? renderGroupBuyMetaLabels(gb) : '<span class="card-country">' + escapeHtml(gb.country) + '</span>') +
+          '<h1>' + escapeHtml(gb.title) + '</h1>' +
+          (gb.description ? '<p class="detail-desc">' + escapeHtml(gb.description) + '</p>' : '') +
+          opensBanner +
+          '<div class="detail-progress' + (headerLocked ? ' detail-progress--upcoming' : '') + '">' +
+            '<div class="progress-bar"><div class="progress-fill' + almostClass + '" style="width:' + pct + '%"></div></div>' +
+            '<div class="progress-info">' +
+              '<span class="progress-amount">' + formatEur(gb.current_amount) + ' / ' + formatEur(gb.threshold_amount) + '</span>' +
+              '<span>' + pct + '%</span>' +
+            '</div>' +
+            contributors +
+            urgency +
+            deadlineRow +
+          '</div>';
+
+        document.title = gb.title + ' — Crowdcart';
+      }
+
+      function refreshCart(cart) {
+        renderCartSection(cart, refreshCart, isGbLocked());
+        updateCartLockMessage(isGbLocked());
+      }
+
+      function applyProductGrid() {
+        if (!lastProducts) return;
+        if (lastProducts.length === 0) {
+          productGrid.innerHTML = '<p style="color:var(--color-text-muted)">' + escapeHtml(pt('gb_detail.no_products')) + '</p>';
+        } else {
+          productGrid.innerHTML = lastProducts.map(function (p) {
+            return renderProductCard(p, isGbLocked());
+          }).join('');
+        }
+      }
+
+      function syncDetailLockUi() {
+        if (!currentGb || orderPlaced) return;
+        var locked = isGbLocked();
+        if (lastAppliedLocked === locked) return;
+        lastAppliedLocked = locked;
+        renderHeader(currentGb, lastContributorBadge);
+        applyProductGrid();
+        refreshCart(getCart());
+      }
+
+      window.addEventListener('crowdcart:locale', function () {
+        if (typeof CrowdcartI18n !== 'undefined') CrowdcartI18n.applyDocument();
+        lastAppliedLocked = null;
+        if (currentGb) renderHeader(currentGb, lastContributorBadge);
+        applyProductGrid();
+        refreshCart(getCart());
+        if (!orderPlaced) {
+          placeBtn.textContent = pt('gb_detail.place_order');
+        } else {
+          placeBtn.textContent = pt('gb_detail.placed');
+        }
+        if (currentGb) lastAppliedLocked = isGbLocked();
+      });
+
+      fetchGroupBuy(gbId).then(function (gb) {
+        return fetchContributorBadges([gb.id]).catch(function () { return {}; }).then(function (map) {
+          lastAppliedLocked = null;
+          renderHeader(gb, map[gb.id]);
+          lastAppliedLocked = isGbLocked();
+          return fetchProducts(gbId).then(function (products) {
+            lastProducts = products;
+            applyProductGrid();
+
+            productGrid.addEventListener('click', function (e) {
+              if (isGbLocked()) return;
+              var btn = e.target.closest('.btn-add');
+              if (!btn) return;
+              var product = JSON.parse(decodeURIComponent(btn.getAttribute('data-product')));
+              var cart = addToCart(product);
+              refreshCart(cart);
+            });
+
+            refreshCart(getCart());
+            startCardCountdowns();
+            setInterval(syncDetailLockUi, 1000);
+
+            try {
+              subscribeGroupBuy(gbId, function (payload) {
+                if (!payload.new) return;
+                var g = payload.new;
+                fetchContributorBadges([g.id]).catch(function () { return {}; }).then(function (map2) {
+                  lastAppliedLocked = null;
+                  renderHeader(g, map2[g.id]);
+                  lastAppliedLocked = isGbLocked();
+                  applyProductGrid();
+                  refreshCart(getCart());
+                });
+              });
+            } catch (e) {
+              console.warn('Realtime subscription failed:', e);
+            }
+          });
+        });
+      }).catch(function (err) {
+        console.error('Error loading group buy:', err);
+        headerEl.innerHTML = '<h1>' + escapeHtml(pt('gb_detail.not_found')) + '</h1><p><a href="group-buys.html" style="color:var(--color-primary);font-weight:600">' + escapeHtml(pt('gb_detail.browse')) + '</a></p>';
+        productGrid.innerHTML = '';
+        lastProducts = null;
+      });
+
+      placeBtn.addEventListener('click', function () {
+        getSession().then(function (session) {
+          if (!session) {
+            window.location.href = 'login.html';
+            return;
+          }
+
+          if (isGbLocked()) return;
+
+          var cart = getCart();
+          if (cart.length === 0) return;
+
+          placeBtn.disabled = true;
+          placeBtn.textContent = pt('gb_detail.placing');
+          feedback.textContent = '';
+          feedback.className = 'form-feedback';
+
+          placeOrder(gbId, cart).then(function () {
+            orderPlaced = true;
+            clearCart();
+            refreshCart([]);
+            feedback.innerHTML = escapeHtml(pt('gb_detail.order_ok')) + ' ' +
+              '<a href="my-crowdcart.html" style="color:var(--color-primary);font-weight:600">' + escapeHtml(pt('gb_detail.view_mine')) + '</a>';
+            feedback.className = 'form-feedback success';
+            placeBtn.textContent = pt('gb_detail.placed');
+          }).catch(function (err) {
+            var msg = err.message || pt('gb_detail.order_fail');
+            if (/not opened yet/i.test(msg) || /check_violation/i.test(String(err.code || ''))) {
+              msg = pt('gb_detail.not_open_yet');
+            }
+            feedback.textContent = msg;
+            feedback.className = 'form-feedback error';
+            placeBtn.disabled = false;
+            placeBtn.textContent = pt('gb_detail.place_order');
+          });
+        });
+      });
+    })();
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

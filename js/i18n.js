@@ -21,19 +21,25 @@
         view_all: 'View All Group Buys', loading: 'Loading...', empty: 'No active or upcoming group buys yet. Check back soon!'
       },
       how: {
-        title: 'How It Works', subtitle: 'Three simple steps to get your favourite products from home',
-        s1t: '1. Pick Products', s1p: 'Browse the product list and select items you want imported from your home country.',
-        s2t: '2. Reach the Threshold', s2p: 'Once enough people join the group buy and the minimum order is met, we place the order.',
-        s3t: '3. We Import', s3p: 'We handle the import logistics and deliver the products to a pick-up point near you in the Netherlands.'
+        title: 'How It Works', subtitle: 'From community picks to pickup — four simple steps.',
+        s1t: 'Community Picks the Products',
+        s1p: 'We listen to our community before every group buy and select the products you actually want. Have a suggestion? Use our <a href="contact.html" class="step-desc-link">contact page</a> to request products for future group buys.',
+        s2t: 'Join the Group Buy',
+        s2p: 'Found something you like? Place your order and join the group buy. Every order helps move the group closer to the minimum order amount.',
+        s3t: 'Minimum Order Reached',
+        s3p: 'Once the community reaches the minimum order threshold, we immediately arrange transport to the pickup location. Sharing the group buy with friends can help it fill up faster.',
+        s4t: 'Pick Up & Enjoy',
+        s4p: 'When your order is ready, you\'ll receive a notification with pickup details and a collection deadline. Then it\'s time to enjoy the flavors and experiences from home with friends and family.'
       },
       about: {
         title: 'About Crowdcart',
-        p1: 'Crowdcart was born from a simple idea: expats in the Netherlands shouldn\'t have to pay premium prices — or go without — the products they grew up with.',
-        p2: 'We started as a small community of Eastern European expats who missed the tastes and brands from home. By pooling our orders together, we discovered we could import goods at wholesale prices and share the shipping costs.',
-        p3: 'Today, Crowdcart is building a platform to make group importing easy, affordable, and accessible for every expat community in the Netherlands. Whether it\'s Bulgarian lukanka, Polish pierogi, or Romanian zacuscă — we bring home a little closer.',
-        v1t: 'Community First', v1p: 'Built by expats, for expats. Every group buy strengthens our community.',
-        v2t: 'Fair Prices', v2p: 'No middleman markups. You pay what we pay, plus shared shipping.',
-        v3t: 'Transparent', v3p: 'Full visibility into costs, thresholds, and delivery timelines.'
+        p1: 'Crowdcart was started by four international university students in Eindhoven who noticed a simple problem. Living abroad often means giving up part of what makes home feel familiar: the foods, drinks, and products we grew up with and shared with friends and family. While local import shops offer some familiar items, the selection is often limited, expensive, or missing the things our communities truly want.',
+        p2: 'That is where Crowdcart comes in. We believe the strength of international communities is in coming together. By buying together through group buys, we make it possible to import the products our community actually wants at affordable prices.',
+        p3: 'Crowdcart is more than just a marketplace. It is a way to stay connected to home, celebrate traditions, and enjoy familiar experiences with the people around you. Whether it is for an upcoming holiday, a special occasion, or simply a taste of home, we want Crowdcart to become a place you can rely on.',
+        p4: 'Our community decides what comes next. Every request, group buy, and order helps shape the platform together. So join us!',
+        v1t: 'Community Driven', v1p: 'Our community decides what products come next. Request items, vote with your purchases, and help shape future group buys together.',
+        v2t: 'Affordable Through Group Buying', v2p: 'By combining orders from internationals across Eindhoven, we can import products at prices that would normally not be possible individually.',
+        v3t: 'A Taste of Home', v3p: 'From snacks and drinks to holiday essentials, Crowdcart helps you stay connected to the flavors, traditions, and experiences you miss from home.'
       },
       contact: {
         title: 'Get in Touch', subtitle: 'Have a question, suggestion, or want to partner with us? We\'d love to hear from you.',
@@ -152,19 +158,25 @@
         view_all: 'Összes közös vásárlás', loading: 'Betöltés...', empty: 'Még nincs aktív vagy közelgő közös vásárlás. Nézz vissza később!'
       },
       how: {
-        title: 'Hogyan működik', subtitle: 'Három egyszerű lépés a kedvenc termékekért otthonról',
-        s1t: '1. Termékek kiválasztása', s1p: 'Böngészd a listát és válaszd ki, mit szeretnél importáltatni az otthoni országodból.',
-        s2t: '2. Küszöb elérése', s2p: 'Ha elég résztvevő van és a minimum rendelés teljesül, leadjuk a rendelést.',
-        s3t: '3. Mi importálunk', s3p: 'Mi intézzük a logisztikát és egy hollandiai átvételi pontra szállítjuk a csomagot.'
+        title: 'Hogyan működik', subtitle: 'Négy lépés a közösségi választástól az átvételig.',
+        s1t: 'A közösség választja a termékeket',
+        s1p: 'Minden közös vásárlás előtt meghallgatjuk a közösséget, és a valóban kívánt termékeket választjuk. Van javaslatod? A <a href="contact.html" class="step-desc-link">kapcsolat</a> oldalon kérhetsz termékeket a közelgő vásárlásokhoz.',
+        s2t: 'Csatlakozz a közös vásárláshoz',
+        s2p: 'Találtál valamit? Add le a rendelésed, és csatlakozz a közös vásárláshoz. Minden rendelés közelebb visz a minimális összeghez.',
+        s3t: 'Elértük a minimum rendelést',
+        s3p: 'Ha a közösség eléri a küszöböt, azonnal megszervezzük a szállítást az átvételi pontra. Gyorsabban telik a vásárlás, ha megosztod barátokkal.',
+        s4t: 'Átvétel és élvezd',
+        s4p: 'Ha a rendelésed kész, értesítést kapsz az átvételi részletekkel és a határidővel. Utána már csak élvezd az otthon ízeit barátokkal és családdal.'
       },
       about: {
         title: 'A Crowdcartról',
-        p1: 'A Crowdcart egy egyszerű ötletből született: az expatoknak Hollandiában nem kellene prémium árat fizetniük — vagy lemondaniuk — azokról a termékekről, amelyekkel felnőttek.',
-        p2: 'Kelet-európai expatok kis közösségeként indultunk, akik hiányolták az otthoni ízeket és márkákat. Közös rendelésekkel nagykeráron importálhattunk és megoszthattuk a szállítási költséget.',
-        p3: 'Ma a Crowdcart olyan platformot épít, amellyel a közös import egyszerű, megfizethető és elérhető minden hollandiai expat közösség számára.',
-        v1t: 'Közösség először', v1p: 'Expatoktól expatoknak. Minden közös vásárlás erősíti a közösséget.',
-        v2t: 'Tisztességes árak', v2p: 'Nincs közvetítői felár. Azt fizeted, amit mi, plusz a megosztott szállítás.',
-        v3t: 'Átláthatóság', v3p: 'Teljes rálátás a költségekre, küszöbökre és átfutási időkre.'
+        p1: 'A Crowdcartot négy eindhoveni nemzetközi egyetemista indította, akik egy egyszerű problémára figyeltek fel. Külföldön élni gyakran azt jelenti, hogy lemondunk valamiről, ami otthonossá teszi a mindennapokat: az ételekről, italokról és termékekről, amelyekhez barátokkal és családdal nőttünk fel. A helyi importboltok kínálnak ismerős termékeket, de a választék gyakran szűkös, drága, vagy hiányoznak belőle azok, amelyekre a közösségünknek valóban szüksége van.',
+        p2: 'Ide jön a Crowdcart. Hiszünk abban, hogy a nemzetközi közösségek ereje az összefogásban van. Közös vásárlásokkal olyan áron importálhatunk termékeket, amelyeket a közösségünk valóban szeretne.',
+        p3: 'A Crowdcart több, mint egy piactér. Kapcsolatot tart az otthonnal, ünnepli a hagyományokat, és ismerős élményeket ad a körülötted lévő emberekkel. Legyen szó közelgő ünnepről, különleges alkalomról vagy egyszerűen az otthon ízéről — olyan hellyé szeretnénk tenni a Crowdcartot, amire számíthatsz.',
+        p4: 'A közösségünk dönti el, mi jön legközelebb. Minden kérés, közös vásárlás és rendelés együtt formálja a platformot. Csatlakozz hozzánk!',
+        v1t: 'Közösségvezérelt', v1p: 'A közösségünk dönti el, milyen termékek jönnek legközelebb. Kérj termékeket, szavazz a vásárlásoddal, és együtt alakítsátok a jövőbeli közös vásárlásokat.',
+        v2t: 'Megfizethető közös vásárlással', v2p: 'Az eindhoveni nemzetközi közösség összevont rendeléseivel olyan áron importálunk, ami egyénileg általában nem lenne elérhető.',
+        v3t: 'Az otthon íze', v3p: 'Nassolnivalóktól és italoktól az ünnepi alapokig — a Crowdcart segít megőrizni a kapcsolatot azokkal az ízekkel, hagyományokkal és élményekkel, amelyeket otthonról hiányolsz.'
       },
       contact: {
         title: 'Írj nekünk', subtitle: 'Kérdésed, ötleted van, vagy partnerséget szeretnél? Szívesen hallunk felőled.',
@@ -283,19 +295,25 @@
         view_all: 'Toate achizițiile grup', loading: 'Se încarcă...', empty: 'Nicio achiziție activă sau viitoare încă. Revino curând!'
       },
       how: {
-        title: 'Cum funcționează', subtitle: 'Trei pași simpli pentru produsele tale preferate de acasă',
-        s1t: '1. Alege produse', s1p: 'Răsfoiește lista și selectează ce vrei importat din țara ta.',
-        s2t: '2. Atinge pragul', s2p: 'Când sunt destui participanți și comanda minimă e îndeplinită, plasăm comanda.',
-        s3t: '3. Noi importăm', s3p: 'Ne ocupăm de logistică și livrăm la un punct de ridicare în Olanda.'
+        title: 'Cum funcționează', subtitle: 'Patru pași de la alegerea comunității până la ridicare.',
+        s1t: 'Comunitatea alege produsele',
+        s1p: 'Ascultăm comunitatea înainte de fiecare achiziție și selectăm produsele de care ai nevoie. Sugestii? Folosește <a href="contact.html" class="step-desc-link">pagina de contact</a> pentru a cere produse la achizițiile viitoare.',
+        s2t: 'Alătură-te achiziției grup',
+        s2p: 'Ți-a plăcut ceva? Plasează comanda și alătură-te. Fiecare comandă aduce grupul mai aproape de pragul minim.',
+        s3t: 'Prag minim atins',
+        s3p: 'După ce comunitatea atinge pragul, organizăm imediat transportul la punctul de ridicare. Distribuind achiziția cu prietenii, se poate umple mai repede.',
+        s4t: 'Ridică și savurează',
+        s4p: 'Când comanda e gata, vei primi o notificare cu detaliile de ridicare și termenul limită. Apoi savurează aromele de acasă alături de familie și prieteni.'
       },
       about: {
         title: 'Despre Crowdcart',
-        p1: 'Crowdcart s-a născut dintr-o idee simplă: expații din Olanda nu ar trebui să plătească prețuri premium — sau să renunțe — la produsele cu care au crescut.',
-        p2: 'Am început ca o mică comunitate de expați din Europa de Est care duceau dorul gusturilor de acasă. Comandând împreună, am putut importa la preț en-gros și împărți transportul.',
-        p3: 'Astăzi Crowdcart construiește o platformă care face importul în grup simplu, accesibil și echitabil pentru fiecare comunitate de expați din Olanda.',
-        v1t: 'Comunitatea pe primul loc', v1p: 'De la expați, pentru expați. Fiecare achiziție întărește comunitatea.',
-        v2t: 'Prețuri corecte', v2p: 'Fără adaosuri de intermediari. Plătești ce plătim noi, plus transportul împărțit.',
-        v3t: 'Transparență', v3p: 'Vizibilitate completă asupra costurilor, pragurilor și termenelor.'
+        p1: 'Crowdcart a fost lansat de patru studenți internaționali la Eindhoven care au observat o problemă simplă. Viața în străinătate înseamnă adesea să renunți la o parte din ce face „acasă” familiar: mâncărurile, băuturile și produsele cu care am crescut și pe care le-am împărtășit cu prietenii și familia. Deși magazinele locale oferă uneori articole familiare, selecția e adesea limitată, scumpă sau lipsește exact ce își dorește comunitatea.',
+        p2: 'Aici intervine Crowdcart. Credem că forța comunităților internaționale stă în a veni împreună. Cumpărând împreună prin achiziții grup, putem importa produsele pe care comunitatea le vrea cu adevărat, la prețuri accesibile.',
+        p3: 'Crowdcart e mai mult decât un marketplace. E un mod de a rămâne conectat la „acasă”, de a celebra tradiții și de a savura experiențe familiare alături de oamenii din jur. Fie că e vorba de o sărbătoare, de o ocazie specială sau pur și simplu de un gust de acasă, vrem ca Crowdcart să devină un loc pe care te poți baza.',
+        p4: 'Comunitatea decide ce urmează. Fiecare cerere, achiziție grup și comandă ajută la conturarea platformei împreună. Alătură-te nouă!',
+        v1t: 'Condus de comunitate', v1p: 'Comunitatea decide ce produse urmează. Solicită articole, votează prin achizițiile tale și ajută la modelarea viitoarelor achiziții grup.',
+        v2t: 'Accesibil prin achiziție grup', v2p: 'Combinând comenzi de la internaționali din Eindhoven, putem importa la prețuri care, individual, ar fi greu de atins.',
+        v3t: 'Un gust de acasă', v3p: 'De la gustări și băuturi la esențiale de sărbători, Crowdcart te ajută să rămâi conectat la aromele, tradițiile și experiențele pe care le simți lipsa de acasă.'
       },
       contact: {
         title: 'Scrie-ne', subtitle: 'Ai o întrebare, o sugestie sau vrei un parteneriat? Ne bucurăm să te auzim.',
@@ -414,19 +432,25 @@
         view_all: 'Всички групови поръчки', loading: 'Зареждане...', empty: 'Все още няма активни или предстоящи поръчки. Провери отново скоро!'
       },
       how: {
-        title: 'Как работи', subtitle: 'Три прости стъпки до любимите ти продукти от дома',
-        s1t: '1. Избери продукти', s1p: 'Прегледай списъка и избери какво да внесем от твоята държава.',
-        s2t: '2. Достигни прага', s2p: 'Когато има достатъчно участници и минималната поръчка е налице, правим поръчката.',
-        s3t: '3. Ние внасяме', s3p: 'Поемаме логистиката и доставяме до пункт за получаване в Нидерландия.'
+        title: 'Как работи', subtitle: 'Четири стъпки от избора на общността до получаване.',
+        s1t: 'Общността избира продуктите',
+        s1p: 'Преди всяка групова поръчка слушаме общността и подбираме продуктите, които наистина искате. Имате предложение? Използвайте <a href="contact.html" class="step-desc-link">страницата за контакт</a>, за да заявите продукти за бъдещи поръчки.',
+        s2t: 'Присъединете се към груповата поръчка',
+        s2p: 'Хареса ли ви нещо? Направете поръчка и се присъединете. Всяка поръчка доближава групата до минималната сума.',
+        s3t: 'Достигнат е минимумът',
+        s3p: 'Щом общността достигне прага, веднага организираме транспорт до пункта за получаване. Споделете поръчката с приятели — така се пълни по-бързо.',
+        s4t: 'Вземете и се насладете',
+        s4p: 'Когато поръчката е готова, ще получите уведомление с подробности за получаване и краен срок. После е време за вкусовете от дома с близки и приятели.'
       },
       about: {
         title: 'За Crowdcart',
-        p1: 'Crowdcart се роди от проста идея: експатите в Нидерландия не трябва да плащат премиум цени — или да се лишават — от продуктите, с които са израснали.',
-        p2: 'Започнахме като малка общност от експати от Източна Европа, които липсваха вкусовете от дома. С общи поръчки внасяхме на едро и делихме доставката.',
-        p3: 'Днес Crowdcart изгражда платформа, която прави груповия внос лесен, достъпен и честен за всяка общност на експати в Нидерландия.',
-        v1t: 'Общността на първо място', v1p: 'От експати за експати. Всяка групова поръчка укрепва общността.',
-        v2t: 'Честни цени', v2p: 'Без надценки на посредници. Плащаш колкото ние, плюс споделена доставка.',
-        v3t: 'Прозрачност', v3p: 'Пълна видимост на разходи, прагове и срокове.'
+        p1: 'Crowdcart започна от четирима международни студенти в Айндховен, които забелязаха един прост проблем. Животът в чужбина често означава да се откажеш от част от онова, което прави „вкъщи“ познато: храните, напитките и продуктите, с които сме израснали и сме споделяли с приятели и семейство. Местните магазини за внос понякога предлагат познати неща, но изборът е ограничен, скъп или липсва онова, което общността наистина иска.',
+        p2: 'Тук идва Crowdcart. Вярваме, че силата на международните общности е в събирането. С групови поръчки можем да внесем продуктите, които общността наистина желае, на достъпни цени.',
+        p3: 'Crowdcart е повече от пазар. Начин е да останеш свързан с дома, да празнуваш традиции и да се наслаждаваш на познати преживявания с хората около теб — за празник, специален повод или просто вкус от дома. Искаме Crowdcart да стане място, на което можеш да разчиташ.',
+        p4: 'Общността решава какво следва. Всяка заявка, групова поръчка и поръчка оформят платформата заедно. Присъедини се към нас!',
+        v1t: 'Общността води', v1p: 'Общността решава кои продукти идват следващи. Заяви артикули, „гласувай“ с покупките си и помогни да оформите бъдещите групови поръчки заедно.',
+        v2t: 'Достъпно чрез групов внос', v2p: 'Като обединяваме поръчки от интернационалци в Айндховен, внасяме на цени, които сами често биха били невъзможни.',
+        v3t: 'Вкус от дома', v3p: 'От закуски и напитки до празнични основи — Crowdcart те държи близо до вкусовете, традициите и преживяванията, които липсват от дома.'
       },
       contact: {
         title: 'Пиши ни', subtitle: 'Имаш въпрос, предложение или искаш партньорство? Ще се радваме да чуем те.',

@@ -109,7 +109,7 @@
       },
       login: {
         title: 'Welcome back', subtitle: 'Log in to your Crowdcart account', email: 'Email address', password: 'Password',
-        submit: 'Log In', logging: 'Logging in...', footer: 'Don\'t have an account?', signup_link: 'Sign up',
+        submit: 'Log In', logging: 'Logging in...', footer: 'Don\'t have a Crowdcart account yet?', signup_link: 'Sign up here',
         err: 'Invalid email or password.', doc_title: 'Log In — Crowdcart'
       },
       signup: {
@@ -251,7 +251,7 @@
       },
       login: {
         title: 'Üdv újra', subtitle: 'Jelentkezz be a Crowdcart fiókodba', email: 'E-mail cím', password: 'Jelszó',
-        submit: 'Belépés', logging: 'Belépés...', footer: 'Nincs még fiókod?', signup_link: 'Regisztráció',
+        submit: 'Belépés', logging: 'Belépés...', footer: 'Még nincs Crowdcart-fiókod?', signup_link: 'Itt regisztrálhatsz',
         err: 'Hibás e-mail vagy jelszó.', doc_title: 'Belépés — Crowdcart'
       },
       signup: {
@@ -393,7 +393,7 @@
       },
       login: {
         title: 'Bine ai revenit', subtitle: 'Autentifică-te în contul Crowdcart', email: 'Adresă e-mail', password: 'Parolă',
-        submit: 'Autentificare', logging: 'Se conectează...', footer: 'Nu ai cont?', signup_link: 'Înregistrare',
+        submit: 'Autentificare', logging: 'Se conectează...', footer: 'Încă nu ai cont Crowdcart?', signup_link: 'Înregistrează-te aici',
         err: 'E-mail sau parolă incorectă.', doc_title: 'Autentificare — Crowdcart'
       },
       signup: {
@@ -535,7 +535,7 @@
       },
       login: {
         title: 'Добре дошъл отново', subtitle: 'Влез в акаунта си в Crowdcart', email: 'Имейл', password: 'Парола',
-        submit: 'Вход', logging: 'Влизане...', footer: 'Нямаш акаунт?', signup_link: 'Регистрация',
+        submit: 'Вход', logging: 'Влизане...', footer: 'Още нямаш акаунт в Crowdcart?', signup_link: 'Регистрирай се тук',
         err: 'Невалиден имейл или парола.', doc_title: 'Вход — Crowdcart'
       },
       signup: {

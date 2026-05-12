@@ -117,13 +117,6 @@
     if (root.dataset.crowdcartHeroInit === '1') return;
     root.dataset.crowdcartHeroInit = '1';
 
-    if (typeof fetchHeroCarouselSlides !== 'function') {
-      controls.hidden = true;
-      prevBtn.hidden = true;
-      nextBtn.hidden = true;
-      return;
-    }
-
     var uid = String(Date.now());
     var slides = [];
     var dots = [];
@@ -135,6 +128,24 @@
 
     if (reducedMotion) {
       root.classList.add('hero-carousel--reduced-motion');
+    }
+
+    function applyStaticHeroWallpaper(settings) {
+      var staticSlide = document.getElementById('heroSlideStatic');
+      var visual = document.getElementById('heroSlideStaticVisual');
+      var imgEl = document.getElementById('heroSlideStaticImg');
+      if (!staticSlide || !visual || !imgEl) return;
+      var raw = settings && settings.background_image_url;
+      var url = sanitizeImageUrl(typeof raw === 'string' ? raw : '');
+      if (url) {
+        imgEl.setAttribute('src', url);
+        visual.hidden = false;
+        staticSlide.classList.add('hero-slide--static-has-image');
+      } else {
+        imgEl.removeAttribute('src');
+        visual.hidden = true;
+        staticSlide.classList.remove('hero-slide--static-has-image');
+      }
     }
 
     function layoutSlides() {
@@ -237,9 +248,28 @@
 
     window.addEventListener('resize', onResize, { passive: true });
 
-    fetchHeroCarouselSlides()
-      .then(function (rows) {
-        rows = rows || [];
+    var slidesPromise =
+      typeof fetchHeroCarouselSlides === 'function'
+        ? fetchHeroCarouselSlides().catch(function (err) {
+            console.warn('Hero carousel slides:', err);
+            return [];
+          })
+        : Promise.resolve([]);
+
+    var staticPromise =
+      typeof fetchHeroStaticSettings === 'function'
+        ? fetchHeroStaticSettings().catch(function (err) {
+            console.warn('Hero static settings:', err);
+            return null;
+          })
+        : Promise.resolve(null);
+
+    Promise.all([slidesPromise, staticPromise])
+      .then(function (pair) {
+        var rows = pair[0] || [];
+        var staticSettings = pair[1];
+        applyStaticHeroWallpaper(staticSettings);
+
         for (var i = 0; i < rows.length; i++) {
           var wrap = document.createElement('div');
           wrap.innerHTML = buildPromoSlideHtml(rows[i], uid, i).trim();
@@ -248,6 +278,10 @@
         }
 
         slides = Array.prototype.slice.call(track.querySelectorAll('.hero-slide'));
+        if (!root.dataset.heroLocaleBound) {
+          root.dataset.heroLocaleBound = '1';
+          window.addEventListener('crowdcart:locale', onLocale);
+        }
         if (slides.length < 2) {
           root.classList.remove('hero-carousel--has-dots');
           controls.hidden = true;
@@ -354,19 +388,22 @@
         goTo(0, { instant: true });
         syncDots();
         startAutoplay();
-
-        window.addEventListener('crowdcart:locale', onLocale);
       })
       .catch(function (err) {
-        console.warn('Hero carousel slides:', err);
+        console.warn('Hero carousel:', err);
         root.classList.remove('hero-carousel--has-dots');
         controls.hidden = true;
         prevBtn.hidden = true;
         nextBtn.hidden = true;
         slides = Array.prototype.slice.call(track.querySelectorAll('.hero-slide'));
+        if (!root.dataset.heroLocaleBound) {
+          root.dataset.heroLocaleBound = '1';
+          window.addEventListener('crowdcart:locale', onLocale);
+        }
         if (slides.length) {
           layoutSlides();
-          goTo(0, { instant: true });
+          setTrackPosition(true);
+          syncSlidesA11y();
         }
       });
   }

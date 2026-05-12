@@ -72,7 +72,9 @@
     var initials = crowdcartAccountInitials(profile, session.user.email);
 
     navAuth.innerHTML =
-      '<a href="my-crowdcart.html" class="btn btn-outline btn-sm nav-my-crowdcart">' + eh(tt('nav.my_crowdcart')) + '</a>' +
+      '<a href="my-crowdcart.html" class="btn btn-outline btn-sm nav-my-crowdcart nav-my-crowdcart--bar" data-i18n="nav.my_crowdcart">' +
+      eh(tt('nav.my_crowdcart')) +
+      '</a>' +
       '<div class="nav-account" id="crowdcartNavAccount">' +
         '<button type="button" class="nav-account-trigger" id="crowdcartAccountTrigger" ' +
           'aria-expanded="false" aria-haspopup="true" aria-label="' + eh(tt('nav.account_aria')) + '">' +
@@ -112,6 +114,15 @@
           '<button type="button" class="btn btn-outline btn-sm nav-account-logout" id="crowdcartNavLogout">' + eh(tt('account.logout')) + '</button>' +
         '</div>' +
       '</div>';
+
+    var mcLi = document.getElementById('navMyCrowdcartItem');
+    if (mcLi) {
+      mcLi.hidden = false;
+      mcLi.innerHTML =
+        '<a href="my-crowdcart.html" class="btn btn-outline btn-sm nav-my-crowdcart nav-my-crowdcart--drawer" data-i18n="nav.my_crowdcart">' +
+        eh(tt('nav.my_crowdcart')) +
+        '</a>';
+    }
 
     if (typeof window.CrowdcartI18n !== 'undefined' && typeof window.CrowdcartI18n.applyDocument === 'function') {
       window.CrowdcartI18n.applyDocument();

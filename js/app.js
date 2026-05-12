@@ -6,9 +6,21 @@
     navToggle.addEventListener('click', function () {
       navLinks.classList.toggle('open');
     });
-    var links = navLinks.querySelectorAll('a:not(.btn)');
+    var links = navLinks.querySelectorAll('a');
     for (var i = 0; i < links.length; i++) {
       links[i].addEventListener('click', function () {
+        navLinks.classList.remove('open');
+      });
+    }
+    var langSelect = document.getElementById('crowdcartLang');
+    if (langSelect) {
+      langSelect.addEventListener('change', function () {
+        navLinks.classList.remove('open');
+      });
+    }
+    var navAuth = document.getElementById('navAuth');
+    if (navAuth) {
+      navAuth.addEventListener('click', function () {
         navLinks.classList.remove('open');
       });
     }

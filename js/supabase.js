@@ -272,6 +272,21 @@ function fetchHeroCarouselSlides() {
     });
 }
 
+function fetchHeroStaticSettings() {
+  if (!supabaseClient) {
+    return Promise.resolve(null);
+  }
+  return supabaseClient
+    .from('hero_static_settings')
+    .select('background_image_url')
+    .eq('id', 1)
+    .maybeSingle()
+    .then(function (res) {
+      if (res.error) throw res.error;
+      return res.data;
+    });
+}
+
 function subscribeGroupBuys(callback) {
   return supabaseClient
     .channel('group_buys_changes')

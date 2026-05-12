@@ -14,28 +14,30 @@
   <nav class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#" class="nav-logo">Crowd<span>cart</span></a>
-      <button class="nav-toggle" id="navToggle" type="button" data-i18n-aria="nav.toggle_menu" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="group-buys.html" data-i18n="nav.group_buys">Group Buys</a></li>
-        <li><a href="#how-it-works" data-i18n="nav.how_it_works">How It Works</a></li>
-        <li><a href="#about" data-i18n="nav.about">About</a></li>
-        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-        <li><a href="blog.html" data-i18n="blog.nav_link">Blog</a></li>
-        <li class="nav-lang-wrap">
-          <select id="crowdcartLang" class="nav-lang-select" data-i18n-aria="nav.lang_aria" aria-label="Language">
-            <option value="en">English</option>
-            <option value="hu">Magyar</option>
-            <option value="ro">Română</option>
-            <option value="bg">Български</option>
-          </select>
-        </li>
-        <li class="nav-auth" id="navAuth">
-          <a href="login.html" class="btn btn-outline btn-sm" data-i18n="nav.log_in">Log in</a>
-          <a href="signup.html" class="btn btn-primary btn-sm" data-i18n="nav.sign_up">Sign up</a>
-        </li>
-      </ul>
+      <div class="nav-cluster">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="group-buys.html" data-i18n="nav.group_buys">Group Buys</a></li>
+          <li><a href="#how-it-works" data-i18n="nav.how_it_works">How It Works</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="blog.html" data-i18n="blog.nav_link">Blog</a></li>
+          <li class="nav-lang-wrap">
+            <select id="crowdcartLang" class="nav-lang-select" data-i18n-aria="nav.lang_aria" aria-label="Language">
+              <option value="en">English</option>
+              <option value="hu">Magyar</option>
+              <option value="ro">Română</option>
+              <option value="bg">Български</option>
+            </select>
+          </li>
+          <li class="nav-my-crowdcart-item" id="navMyCrowdcartItem" hidden></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+          <a href="login.html" class="btn btn-primary btn-sm" data-i18n="nav.log_in">Log in</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" type="button" data-i18n-aria="nav.toggle_menu" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -77,10 +79,17 @@
             aria-roledescription="slide"
             aria-labelledby="heroSlideStaticHeading"
           >
-            <div class="hero-content hero-slide-inner">
-              <h1 id="heroSlideStaticHeading" data-i18n="hero.title">Your Community. Your Products. One Shared Shipment.</h1>
-              <p class="hero-subtitle" data-i18n="hero.subtitle">Missing products from home? Crowdcart brings expats together to group-import goods from Eastern Europe to the Netherlands — at a fraction of the cost.</p>
-              <a href="group-buys.html" class="btn btn-primary btn-lg" id="heroCta" data-i18n="hero.cta">Browse Group Buys</a>
+            <div class="hero-slide-static-inner" id="heroSlideStaticInner">
+              <div class="hero-slide-static-visual" id="heroSlideStaticVisual" hidden aria-hidden="true">
+                <img class="hero-static-bg-img" id="heroSlideStaticImg" alt="" decoding="async">
+              </div>
+              <div class="hero-content hero-slide-inner hero-slide-static-copy" id="heroSlideStaticCopy">
+                <div class="hero-slide-static-text-block">
+                  <h1 id="heroSlideStaticHeading" data-i18n="hero.title">Your Community. Your Products. One Shared Shipment.</h1>
+                  <p class="hero-subtitle" data-i18n="hero.subtitle">Missing products from home? Crowdcart brings expats together to group-import goods from Eastern Europe to the Netherlands — at a fraction of the cost.</p>
+                </div>
+                <a href="group-buys.html" class="btn btn-primary btn-lg" id="heroCta" data-i18n="hero.cta">Browse Group Buys</a>
+              </div>
             </div>
           </article>
         </div>

@@ -12,8 +12,8 @@
         toggle_menu: 'Toggle menu', lang_aria: 'Language'
       },
       hero: {
-        title: 'Your Community. Your Products. One Shared Shipment.',
-        subtitle: 'Missing products from home? Crowdcart brings expats together to group-import goods from Eastern Europe to the Netherlands — at a fraction of the cost.',
+        title: 'Order Together. Save Together. Feel at Home.',
+        subtitle: 'Affordable imports from home, powered by the Eastern European community in Eindhoven. Explore our group buys and discover products from home today!',
         cta: 'Browse Group Buys',
         carousel_aria: 'Homepage highlights',
         carousel_prev: 'Previous slide',
@@ -59,7 +59,7 @@
         rate_limited: 'Too many messages sent from this browser recently. Try again later or email info@crowdcart.nl directly.'
       },
       footer: {
-        tagline: 'Your Community. Your Products. One Shared Shipment.', quick: 'Quick Links', account: 'Account', contact_h: 'Contact',
+        tagline: 'Order Together. Save Together. Feel at Home.', quick: 'Quick Links', account: 'Account', contact_h: 'Contact',
         rights: '© 2026 Crowdcart. All rights reserved.'
       },
       gb_page: {
@@ -126,7 +126,7 @@
       },
       nat: { hungarian: 'Hungarian', romanian: 'Romanian', bulgarian: 'Bulgarian', other: 'Other' },
       meta: {
-        home_title: 'Crowdcart — Your Community. Your Products. One Shared Shipment.',
+        home_title: 'Crowdcart — Order Together. Save Together. Feel at Home.',
         gb_buys_title: 'Group Buys — Crowdcart',
         my_crowdcart_title: 'My Crowdcart — Crowdcart',
         login_title: 'Log In — Crowdcart',
@@ -158,8 +158,8 @@
         toggle_menu: 'Menü megnyitása', lang_aria: 'Nyelv'
       },
       hero: {
-        title: 'A közösséged. A termékeid. Egy közös szállítmány.',
-        subtitle: 'Hiányoznak otthoni termékek? A Crowdcart összehozza a hollandiai expatokat, hogy közösen importáljanak Kelet-Európából — töredék áron.',
+        title: 'Rendeljetek együtt. Spóroljatok együtt. Érezzétek otthon magatokat.',
+        subtitle: 'Megfizethető import otthonról, az eindhoveni kelet-európai közösség erejével. Fedezd fel a közös vásárlásainkat, és találj ma otthoni termékeket!',
         cta: 'Közös vásárlások böngészése',
         carousel_aria: 'Kezdőlap kiemelései',
         carousel_prev: 'Előző dia',
@@ -205,7 +205,7 @@
         rate_limited: 'Túl sok üzenet érkezett erről a böngészőből. Próbáld később, vagy írj közvetlenül: info@crowdcart.nl'
       },
       footer: {
-        tagline: 'A közösséged. A termékeid. Egy közös szállítmány.', quick: 'Gyors linkek', account: 'Fiók', contact_h: 'Kapcsolat',
+        tagline: 'Rendeljetek együtt. Spóroljatok együtt. Érezzétek otthon magatokat.', quick: 'Gyors linkek', account: 'Fiók', contact_h: 'Kapcsolat',
         rights: '© 2026 Crowdcart. Minden jog fenntartva.'
       },
       gb_page: {
@@ -272,7 +272,7 @@
       },
       nat: { hungarian: 'Magyar', romanian: 'Román', bulgarian: 'Bolgár', other: 'Egyéb' },
       meta: {
-        home_title: 'Crowdcart — A közösséged. A termékeid. Egy közös szállítmány.',
+        home_title: 'Crowdcart — Rendeljetek együtt. Spóroljatok együtt. Érezzétek otthon magatokat.',
         gb_buys_title: 'Közös vásárlások — Crowdcart',
         my_crowdcart_title: 'Crowdcartom — Crowdcart',
         login_title: 'Belépés — Crowdcart',
@@ -304,8 +304,8 @@
         toggle_menu: 'Deschide meniul', lang_aria: 'Limbă'
       },
       hero: {
-        title: 'Comunitatea ta. Produsele tale. O singură livrare comună.',
-        subtitle: 'Îți lipsesc produsele de acasă? Crowdcart aduce expații din Olandă la achiziții comune din Europa de Est — la o fracțiune din preț.',
+        title: 'Comandă împreună. Economisește împreună. Simte-te ca acasă.',
+        subtitle: 'Importuri accesibile de acasă, susținute de comunitatea est-europeană din Eindhoven. Explorează achizițiile noastre în grup și descoperă produse de acasă chiar azi!',
         cta: 'Vezi achizițiile grup',
         carousel_aria: 'Recomandări pe pagina principală',
         carousel_prev: 'Diapozitivul anterior',
@@ -351,7 +351,7 @@
         rate_limited: 'Prea multe mesaje trimise recent din acest browser. Încearcă mai târziu sau scrie la info@crowdcart.nl.'
       },
       footer: {
-        tagline: 'Comunitatea ta. Produsele tale. O singură livrare comună.', quick: 'Linkuri rapide', account: 'Cont', contact_h: 'Contact',
+        tagline: 'Comandă împreună. Economisește împreună. Simte-te ca acasă.', quick: 'Linkuri rapide', account: 'Cont', contact_h: 'Contact',
         rights: '© 2026 Crowdcart. Toate drepturile rezervate.'
       },
       gb_page: {
@@ -418,7 +418,7 @@
       },
       nat: { hungarian: 'Maghiară', romanian: 'Română', bulgarian: 'Bulgară', other: 'Altele' },
       meta: {
-        home_title: 'Crowdcart — Comunitatea ta. Produsele tale. O singură livrare comună.',
+        home_title: 'Crowdcart — Comandă împreună. Economisește împreună. Simte-te ca acasă.',
         gb_buys_title: 'Achiziții grup — Crowdcart',
         my_crowdcart_title: 'Crowdcartul meu — Crowdcart',
         login_title: 'Autentificare — Crowdcart',
@@ -450,8 +450,8 @@
         toggle_menu: 'Меню', lang_aria: 'Език'
       },
       hero: {
-        title: 'Твоята общност. Твоите продукти. Една споделена доставка.',
-        subtitle: 'Липсват ти продукти от родината? Crowdcart събира експатите в Нидерландия за групов внос от Източна Европа — на част от цената.',
+        title: 'Поръчвайте заедно. Спестете заедно. Усещайте се у дома.',
+        subtitle: 'Достъпен внос от вкъщи, задвижен от източноевропейската общност в Айндховен. Разгледайте груповите ни поръчки и открийте продукти от вкъщи още днес!',
         cta: 'Разгледай груповите поръчки',
         carousel_aria: 'Акценти от началната страница',
         carousel_prev: 'Предишен слайд',
@@ -497,7 +497,7 @@
         rate_limited: 'Твърде много съобщения от този браузър наскоро. Опитай по-късно или пиши на info@crowdcart.nl.'
       },
       footer: {
-        tagline: 'Твоята общност. Твоите продукти. Една споделена доставка.', quick: 'Бързи връзки', account: 'Акаунт', contact_h: 'Контакт',
+        tagline: 'Поръчвайте заедно. Спестете заедно. Усещайте се у дома.', quick: 'Бързи връзки', account: 'Акаунт', contact_h: 'Контакт',
         rights: '© 2026 Crowdcart. Всички права запазени.'
       },
       gb_page: {
@@ -564,7 +564,7 @@
       },
       nat: { hungarian: 'Унгарска', romanian: 'Румънска', bulgarian: 'Българска', other: 'Друго' },
       meta: {
-        home_title: 'Crowdcart — Твоята общност. Твоите продукти. Една споделена доставка.',
+        home_title: 'Crowdcart — Поръчвайте заедно. Спестете заедно. Усещайте се у дома.',
         gb_buys_title: 'Групови поръчки — Crowdcart',
         my_crowdcart_title: 'Моят Crowdcart — Crowdcart',
         login_title: 'Вход — Crowdcart',

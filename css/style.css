@@ -561,7 +561,8 @@ span.nav-logo.crowdcart-logo--pending {
 }
 
 .hero-slide {
-  flex-shrink: 0;
+  flex: 0 0 100%;
+  width: 100%;
   box-sizing: border-box;
   padding: 0;
   min-height: 100%;

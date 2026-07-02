@@ -36,7 +36,7 @@ create policy "Authenticated users have full access"
 -- 1. Open Supabase → Table Editor → blog_posts
 -- 2. Click "Insert row"
 -- 3. Fill in: title, subtitle, slug (e.g. "my-first-post"),
---    body (plain text or markdown), header_image_url, read_time
+--    body (markdown or HTML — *italics*, **bold**, blank lines, <em>, <p>, etc.)
 -- 4. Set published = true, published_at = now()
 -- 5. Post appears immediately on /blog.html
 -- =============================================================

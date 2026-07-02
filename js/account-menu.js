@@ -49,11 +49,9 @@
     if (!profile) return;
     var fn = document.getElementById('crowdcartFirstName');
     var ln = document.getElementById('crowdcartLastName');
-    var pu = document.getElementById('crowdcartPickup');
     var na = document.getElementById('crowdcartNationality');
     if (fn) fn.value = profile.first_name || '';
     if (ln) ln.value = profile.last_name || '';
-    if (pu) pu.value = profile.pickup_location || 'Eindhoven';
     if (na) {
       var natVal = profile.nationality;
       var okOther = natVal === 'Other';
@@ -68,6 +66,8 @@
   function crowdcartBindAccountNav(session, profile) {
     var navAuth = document.getElementById('navAuth');
     if (!navAuth) return;
+
+    var cachedProfile = profile;
 
     var initials = crowdcartAccountInitials(profile, session.user.email);
 
@@ -91,12 +91,6 @@
             '<div class="nav-account-field">' +
               '<label for="crowdcartLastName">' + eh(tt('account.last')) + '</label>' +
               '<input type="text" id="crowdcartLastName" name="lastName" required autocomplete="family-name">' +
-            '</div>' +
-            '<div class="nav-account-field">' +
-              '<label for="crowdcartPickup">' + eh(tt('account.pickup')) + '</label>' +
-              '<select id="crowdcartPickup" name="pickupLocation" required>' +
-                '<option value="Eindhoven">Eindhoven</option>' +
-              '</select>' +
             '</div>' +
             '<div class="nav-account-field">' +
               '<label for="crowdcartNationality">' + eh(tt('account.nationality')) + '</label>' +
@@ -167,14 +161,17 @@
         updateProfile({
           firstName: document.getElementById('crowdcartFirstName').value.trim(),
           lastName: document.getElementById('crowdcartLastName').value.trim(),
-          pickupLocation: document.getElementById('crowdcartPickup').value,
+          pickupLocation: (cachedProfile && cachedProfile.pickup_location) || 'Eindhoven',
           nationality: document.getElementById('crowdcartNationality').value
         }).then(function (updated) {
           if (feedback) {
             feedback.textContent = tt('account.saved');
             feedback.className = 'nav-account-feedback is-success';
           }
-          if (updated) crowdcartFillAccountForm(updated);
+          if (updated) {
+            cachedProfile = updated;
+            crowdcartFillAccountForm(updated);
+          }
           var av = document.querySelector('.nav-account-avatar');
           if (av) av.textContent = crowdcartAccountInitials(updated, session.user.email);
         }).catch(function (err) {

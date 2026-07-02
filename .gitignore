@@ -1,0 +1,16 @@
+# Editor / local files
+.cursor/
+.vscode/
+.idea/
+
+# Supabase local temp files
+supabase/.temp/
+
+# Lock/temp files
+*~lock~
+*.tmp
+*.log
+
+# Environment / secrets
+.env
+.env.*

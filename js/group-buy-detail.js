@@ -1,4 +1,6 @@
 var CART_KEY = 'crowdcart_cart';
+var POSTNL_SHIPPING_EUR = 6.75;
+window.CROWDCART_POSTNL_SHIPPING_EUR = POSTNL_SHIPPING_EUR;
 
 function _tCart(key, vars) {
   if (typeof window.CrowdcartI18n !== 'undefined' && window.CrowdcartI18n.t) {
@@ -50,7 +52,7 @@ function clearCart() {
   localStorage.removeItem(CART_KEY);
 }
 
-function getCartTotal(cart) {
+function getCartSubtotal(cart) {
   var total = 0;
   for (var i = 0; i < cart.length; i++) {
     total += cart[i].price * cart[i].quantity;
@@ -58,8 +60,20 @@ function getCartTotal(cart) {
   return total;
 }
 
+function getCartShipping(cart) {
+  return cart.length > 0 ? POSTNL_SHIPPING_EUR : 0;
+}
+
+function getCartTotal(cart) {
+  return getCartSubtotal(cart) + getCartShipping(cart);
+}
+
 function renderCartSection(cart, onUpdate, groupBuyLocked) {
   var container = document.getElementById('cartItems');
+  var subtotalEl = document.getElementById('cartSubtotal');
+  var shippingEl = document.getElementById('cartShipping');
+  var shippingRow = document.getElementById('cartShippingRow');
+  var summaryEl = document.getElementById('cartSummary');
   var totalEl = document.getElementById('cartTotal');
   var countEl = document.getElementById('cartCount');
   var placeBtn = document.getElementById('placeOrderBtn');
@@ -75,6 +89,10 @@ function renderCartSection(cart, onUpdate, groupBuyLocked) {
   if (cart.length === 0) {
     container.innerHTML = '';
     emptyEl.style.display = 'block';
+    if (subtotalEl) subtotalEl.textContent = formatEur(0);
+    if (shippingEl) shippingEl.textContent = formatEur(0);
+    if (shippingRow) shippingRow.hidden = true;
+    if (summaryEl) summaryEl.hidden = true;
     totalEl.textContent = formatEur(0);
     placeBtn.disabled = true;
     return;
@@ -101,6 +119,10 @@ function renderCartSection(cart, onUpdate, groupBuyLocked) {
     '</div>';
   }
   container.innerHTML = html;
+  if (subtotalEl) subtotalEl.textContent = formatEur(getCartSubtotal(cart));
+  if (shippingEl) shippingEl.textContent = formatEur(getCartShipping(cart));
+  if (shippingRow) shippingRow.hidden = false;
+  if (summaryEl) summaryEl.hidden = false;
   totalEl.textContent = formatEur(getCartTotal(cart));
 
   if (!locked) {

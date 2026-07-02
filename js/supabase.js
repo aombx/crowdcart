@@ -160,9 +160,13 @@ function placeOrder(groupBuyId, cartItems) {
   return getSession().then(function (session) {
     if (!session) throw new Error('Not logged in');
 
-    var totalAmount = cartItems.reduce(function (sum, item) {
+    var subtotal = cartItems.reduce(function (sum, item) {
       return sum + item.price * item.quantity;
     }, 0);
+    var shipping = cartItems.length > 0
+      ? (typeof window.CROWDCART_POSTNL_SHIPPING_EUR === 'number' ? window.CROWDCART_POSTNL_SHIPPING_EUR : 6.75)
+      : 0;
+    var totalAmount = subtotal + shipping;
 
     return supabaseClient
       .from('orders')

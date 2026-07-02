@@ -57,13 +57,6 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-function groupBuyPickupLocation(gb) {
-  if (gb && gb.pickup_location && String(gb.pickup_location).trim()) {
-    return String(gb.pickup_location).trim();
-  }
-  return 'Eindhoven';
-}
-
 function groupBuyIsLocked(gb) {
   var raw = groupBuyOpensAtRaw(gb);
   if (raw == null) return false;
@@ -101,27 +94,17 @@ function renderOpensCountdownText(opensAt) {
   return _t('gb_card.opens_in', { d: parts.d, h: parts.h, m: parts.m, s: parts.s });
 }
 
-var PICKUP_PIN_SVG =
-  '<svg class="card-label-icon card-label-icon--pickup" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
-
 function renderGroupBuyMetaLabels(gb) {
-  var pickup = groupBuyPickupLocation(gb);
-  var tip = escapeHtml(_t('account.pickup') + ': ' + pickup);
   return (
     '<div class="card-meta-labels">' +
       '<span class="card-country">' + escapeHtml(gb.country) + '</span>' +
-      '<span class="card-pickup" title="' + tip + '">' +
-        PICKUP_PIN_SVG +
-        '<span class="card-pickup-text">' + escapeHtml(pickup) + '</span>' +
-      '</span>' +
     '</div>'
   );
 }
 
-function urgencyUntilShippingHtml(remaining, pickupLabel) {
+function urgencyUntilShippingHtml(remaining) {
   if (remaining > 0) {
-    return '<p class="urgency-text">' + _t('gb_card.until_ship', { amount: formatEur(remaining), place: escapeHtml(pickupLabel) }) + '</p>';
+    return '<p class="urgency-text">' + _t('gb_card.until_ship', { amount: formatEur(remaining) }) + '</p>';
   }
   return '<p class="urgency-text" style="color:var(--color-success)">' + escapeHtml(_t('gb_card.threshold')) + '</p>';
 }
@@ -161,7 +144,7 @@ function renderGroupBuyCard(gb, contributorBadge) {
     : 0;
   var remaining = Math.max(0, gb.threshold_amount - gb.current_amount);
   var almostClass = pct >= 75 ? ' almost' : '';
-  var urgency = locked ? '' : urgencyUntilShippingHtml(remaining, groupBuyPickupLocation(gb));
+  var urgency = locked ? '' : urgencyUntilShippingHtml(remaining);
   var contributors = locked ? '' : renderContributorStack(contributorBadge);
 
   var opensRaw = groupBuyOpensAtRaw(gb);

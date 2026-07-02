@@ -3,6 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://crowdcart.nl/group-buy.html">
+  <link rel="icon" href="https://crowdcart.nl/favicon.ico" sizes="48x48" type="image/x-icon">
+  <link rel="icon" href="https://crowdcart.nl/favicon.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="https://crowdcart.nl/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="https://crowdcart.nl/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="Crowdcart">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_NL">
+  <meta property="og:url" content="https://crowdcart.nl/group-buy.html">
+  <meta property="og:title" content="Group Buy — Crowdcart">
+  <meta property="og:description" content="Browse products, add to cart, and join a Crowdcart group buy to save on imports from home.">
+  <meta property="og:image" content="https://crowdcart.nl/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crowdcart — Eastern European group imports in the Netherlands">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Group Buy — Crowdcart">
+  <meta name="twitter:description" content="Browse products, add to cart, and join a Crowdcart group buy to save on imports from home.">
+  <meta name="twitter:image" content="https://crowdcart.nl/og-image.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Crowdcart",
+    "url": "https://crowdcart.nl",
+    "logo": "https://crowdcart.nl/logo.png"
+  }
+  </script>
+  <script src="js/clarity.js"></script>
   <title>Group Buy — Crowdcart</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +89,16 @@
           <p class="cart-empty" id="cartEmpty" data-i18n="gb_detail.cart_empty">Your cart is empty. Add products to get started!</p>
           <div class="cart-items" id="cartItems"></div>
           <hr class="cart-divider">
+          <div class="cart-summary" id="cartSummary" hidden>
+            <div class="cart-summary-row">
+              <span data-i18n="gb_detail.subtotal">Subtotal</span>
+              <span id="cartSubtotal">&euro;0,00</span>
+            </div>
+            <div class="cart-summary-row" id="cartShippingRow">
+              <span data-i18n="gb_detail.shipping_postnl">Shipping (PostNL)</span>
+              <span id="cartShipping">&euro;6,75</span>
+            </div>
+          </div>
           <div class="cart-total">
             <span data-i18n="gb_detail.total">Total</span>
             <span id="cartTotal">&euro;0,00</span>
@@ -125,12 +165,11 @@
           : 0;
         var remaining = Math.max(0, gb.threshold_amount - gb.current_amount);
         var almostClass = pct >= 75 ? ' almost' : '';
-        var pickup = groupBuyPickupLocation(gb);
         var headerLocked = typeof groupBuyIsLocked === 'function' && groupBuyIsLocked(gb);
         var urgency = headerLocked
           ? ''
           : (remaining > 0
-            ? '<p class="urgency-text">' + pt('gb_detail.until_ship', { amount: formatEur(remaining), place: escapeHtml(pickup) }) + '</p>'
+            ? '<p class="urgency-text">' + pt('gb_detail.until_ship', { amount: formatEur(remaining) }) + '</p>'
             : '<p class="urgency-text" style="color:var(--color-success)">' + escapeHtml(pt('gb_detail.threshold_ok')) + '</p>');
         var contributors = headerLocked ? '' : renderContributorStack(contributorBadge || null);
 

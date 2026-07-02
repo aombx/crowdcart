@@ -62,16 +62,43 @@
     );
   }
 
-  function renderBlogMarkdown(body) {
+  function normalizeBlogBody(body) {
     if (!body) return '';
-    if (typeof window.marked !== 'undefined') {
-      try {
-        return window.marked.parse(body);
-      } catch (e) {
-        console.warn('marked.js parse failed, falling back to plain text', e);
+    return String(body).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  }
+
+  function looksLikeBlogHtml(body) {
+    return /<\s*(p|br|em|i|strong|b|ul|ol|li|h[1-6]|blockquote|a|div|span)\b[^>]*>/i.test(body);
+  }
+
+  function applyInlineBlogFormatting(html) {
+    return html
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+  }
+
+  function renderBlogRichText(body) {
+    body = normalizeBlogBody(body);
+    if (!body) return '';
+
+    if (looksLikeBlogHtml(body)) {
+      if (typeof window.DOMPurify !== 'undefined') {
+        return window.DOMPurify.sanitize(body, {
+          USE_PROFILES: { html: true },
+          ADD_ATTR: ['target', 'rel']
+        });
       }
+      return escBlog(body);
     }
-    return '<p>' + escBlog(body).replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>') + '</p>';
+
+    var html = escBlog(body);
+    html = html.replace(/ {2,}/g, function (match) {
+      return ' ' + '\u00A0'.repeat(match.length - 1);
+    });
+    html = html.replace(/\n/g, '<br>');
+    html = applyInlineBlogFormatting(html);
+
+    return '<div class="blog-article-plain">' + html + '</div>';
   }
 
   function renderBlogDetail(post) {
@@ -81,19 +108,19 @@
       : '';
 
     return (
-      heroHtml +
       '<div class="container">' +
         '<a href="blog.html" class="blog-back-link">' + escBlog(bt('blog.back')) + '</a>' +
         '<article class="blog-article">' +
           '<header class="blog-article-header">' +
             '<h1 class="blog-article-title">' + escBlog(post.title) + '</h1>' +
+            heroHtml +
             (post.subtitle ? '<p class="blog-article-subtitle">' + escBlog(post.subtitle) + '</p>' : '') +
             '<div class="blog-article-meta">' +
               (dateStr ? '<span class="blog-card-date">' + escBlog(dateStr) + '</span>' : '') +
               renderReadTime(post.read_time) +
             '</div>' +
           '</header>' +
-          '<div class="blog-article-body">' + renderBlogMarkdown(post.body) + '</div>' +
+          '<div class="blog-article-body">' + renderBlogRichText(post.body) + '</div>' +
         '</article>' +
       '</div>'
     );

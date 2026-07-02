@@ -26,15 +26,15 @@
         view_all: 'View All Group Buys', loading: 'Loading...', empty: 'No active or upcoming group buys yet. Check back soon!'
       },
       how: {
-        title: 'How It Works', subtitle: 'From community picks to pickup — four simple steps.',
+        title: 'How It Works', subtitle: 'From community picks to your door — four simple steps.',
         s1t: 'Community Picks the Products',
         s1p: 'We listen to our community before every group buy and select the products you actually want. Have a suggestion? Use our <a href="contact.html?reason=product_request" class="step-desc-link">contact page</a> to request products for future group buys.',
         s2t: 'Join the Group Buy',
         s2p: 'Found something you like? Place your order and join the group buy. Every order helps move the group closer to the minimum order amount.',
         s3t: 'Minimum Order Reached',
-        s3p: 'Once the community reaches the minimum order threshold, we immediately arrange transport to the pickup location. Sharing the group buy with friends can help it fill up faster.',
-        s4t: 'Pick Up & Enjoy',
-        s4p: 'When your order is ready, you\'ll receive a notification with pickup details and a collection deadline. Then it\'s time to enjoy the flavors and experiences from home with friends and family.'
+        s3p: 'Once the community reaches the minimum order threshold, we close the group buy and arrange shipping with PostNL. Sharing the group buy with friends can help it fill up faster.',
+        s4t: 'Delivered & Enjoy',
+        s4p: 'When your order ships, you\'ll receive a notification with tracking details. Then it\'s time to enjoy the flavors and experiences from home with friends and family.'
       },
       about: {
         title: 'About Crowdcart',
@@ -70,7 +70,7 @@
       },
       gb_card: {
         view_details: 'View Details', threshold: 'Threshold reached!',
-        until_ship: '{amount} until we close and start shipping to {place}',
+        until_ship: '{amount} until we close and start shipping',
         deadline_passed: 'Deadline passed', countdown: '{d}d {h}h {m}m {s}s left',
         contrib_one: '{n} has already contributed', contrib_many: '{n} have already contributed',
         contrib_more: '{n} more contributors', contrib_avatar: 'Contributor',
@@ -86,9 +86,9 @@
         cart_locked: 'Ordering unlocks when this group buy opens. You can browse products below.',
         not_open_yet: 'This group buy has not opened for orders yet.',
         cart: 'Your Cart', items: 'items', item: 'item', cart_empty: 'Your cart is empty. Add products to get started!',
-        total: 'Total', place_order: 'Place Order', placing: 'Placing order...', placed: 'Order Placed',
+        subtotal: 'Subtotal', shipping_postnl: 'Shipping (PostNL)', total: 'Total', place_order: 'Place Order', placing: 'Placing order...', placed: 'Order Placed',
         not_found: 'Group buy not found', browse: 'Browse all group buys',
-        until_ship: '{amount} until we close and start shipping to {place}',
+        until_ship: '{amount} until we close and start shipping',
         threshold_ok: 'Threshold reached! Orders are being confirmed.',
         order_ok: 'Order placed! Your order is reserved until the group buy threshold is reached.',
         view_mine: 'View in My Crowdcart', order_fail: 'Failed to place order.',
@@ -102,13 +102,13 @@
         empty_text: 'When you place an order, it will show up here with your items and live progress.', browse: 'Browse group buys',
         err: 'Could not load your Crowdcart data. Please refresh.',
         items: 'Items you bought', orders: 'Your orders', view_gb: 'View group buy',
-        until_ship: '{amount} until we close and start shipping to {place}', threshold_done: 'Threshold reached for this group buy.',
+        until_ship: '{amount} until we close and start shipping', threshold_done: 'Threshold reached for this group buy.',
         gb_status: 'Group buy status:', your_total: 'Your total', remove: 'Remove', locked: 'Locked',
         remove_confirm: 'Remove this product from your order? The group total will be reduced.', remove_err: 'Could not remove this item.',
         order_dot: 'Order ·', no_lines: 'No line items (orders may have been updated).'
       },
       account: {
-        details: 'Your details', first: 'First name', last: 'Last name', pickup: 'Pickup location', nationality: 'Nationality',
+        details: 'Your details', first: 'First name', last: 'Last name', nationality: 'Nationality',
         save: 'Save changes', saving: 'Saving...', saved: 'Saved.', save_err: 'Could not save.', logout: 'Log out'
       },
       login: {
@@ -119,7 +119,7 @@
       signup: {
         title: 'Create your account', subtitle: 'Join Crowdcart and start saving on group imports',
         first: 'First name', last: 'Last name', email: 'Email address', password: 'Password',
-        pickup: 'Pickup location', nationality: 'Nationality', nat_placeholder: 'Select your nationality',
+        nationality: 'Nationality', nat_placeholder: 'Select your nationality',
         submit: 'Create Account', creating: 'Creating account...', footer: 'Already have an account?', login_link: 'Log in',
         success: 'Account created! Check your email to confirm your address, then log in.',
         err: 'Something went wrong. Please try again.', ph_pass: 'At least 6 characters', doc_title: 'Sign Up — Crowdcart'
@@ -172,15 +172,15 @@
         view_all: 'Összes közös vásárlás', loading: 'Betöltés...', empty: 'Még nincs aktív vagy közelgő közös vásárlás. Nézz vissza később!'
       },
       how: {
-        title: 'Hogyan működik', subtitle: 'Négy lépés a közösségi választástól az átvételig.',
+        title: 'Hogyan működik', subtitle: 'Négy lépés a közösségi választástól a házhoz szállításig.',
         s1t: 'A közösség választja a termékeket',
         s1p: 'Minden közös vásárlás előtt meghallgatjuk a közösséget, és a valóban kívánt termékeket választjuk. Van javaslatod? A <a href="contact.html?reason=product_request" class="step-desc-link">kapcsolat</a> oldalon kérhetsz termékeket a közelgő vásárlásokhoz.',
         s2t: 'Csatlakozz a közös vásárláshoz',
         s2p: 'Találtál valamit? Add le a rendelésed, és csatlakozz a közös vásárláshoz. Minden rendelés közelebb visz a minimális összeghez.',
         s3t: 'Elértük a minimum rendelést',
-        s3p: 'Ha a közösség eléri a küszöböt, azonnal megszervezzük a szállítást az átvételi pontra. Gyorsabban telik a vásárlás, ha megosztod barátokkal.',
-        s4t: 'Átvétel és élvezd',
-        s4p: 'Ha a rendelésed kész, értesítést kapsz az átvételi részletekkel és a határidővel. Utána már csak élvezd az otthon ízeit barátokkal és családdal.'
+        s3p: 'Ha a közösség eléri a küszöböt, lezárjuk a közös vásárlást és PostNL-lel szállítunk. Gyorsabban telik a vásárlás, ha megosztod barátokkal.',
+        s4t: 'Kiszállítás és élvezd',
+        s4p: 'Amikor a rendelésed úton van, értesítést kapsz a nyomkövetési adatokkal. Utána már csak élvezd az otthon ízeit barátokkal és családdal.'
       },
       about: {
         title: 'A Crowdcartról',
@@ -216,7 +216,7 @@
       },
       gb_card: {
         view_details: 'Részletek', threshold: 'Küszöb elérve!',
-        until_ship: '{amount} hátra a zárásig és a szállításig ide: {place}',
+        until_ship: '{amount} hátra a zárásig és a szállításig',
         deadline_passed: 'Határidő lejárt', countdown: '{d}n {h}ó {m}p {s}mp hátra',
         contrib_one: '{n} már hozzájárult', contrib_many: '{n} már hozzájárultak',
         contrib_more: 'még {n} résztvevő', contrib_avatar: 'Résztvevő',
@@ -232,9 +232,9 @@
         cart_locked: 'A rendelés akkor nyílik meg, amikor a közös vásárlás elindul. Lent böngészheted a termékeket.',
         not_open_yet: 'Ez a közös vásárlás még nem fogad rendelést.',
         cart: 'Kosarad', items: 'tétel', item: 'tétel', cart_empty: 'A kosarad üres. Adj hozzá termékeket!',
-        total: 'Összesen', place_order: 'Rendelés leadása', placing: 'Rendelés...', placed: 'Rendelés leadva',
+        subtotal: 'Részösszeg', shipping_postnl: 'Szállítás (PostNL)', total: 'Összesen', place_order: 'Rendelés leadása', placing: 'Rendelés...', placed: 'Rendelés leadva',
         not_found: 'Nincs ilyen közös vásárlás', browse: 'Összes közös vásárlás',
-        until_ship: '{amount} hátra a zárásig és a szállításig ide: {place}',
+        until_ship: '{amount} hátra a zárásig és a szállításig',
         threshold_ok: 'Küszöb elérve! A rendelések megerősítése folyamatban.',
         order_ok: 'Rendelésed leadtuk! Addig tartalékban marad, amíg a közös vásárlás eléri a küszöböt.',
         view_mine: 'Megtekintés a Crowdcartomban', order_fail: 'A rendelés nem sikerült.',
@@ -248,13 +248,13 @@
         empty_text: 'Ha leadsz egy rendelést, itt jelenik meg a tételeiddel és az előrehaladással.', browse: 'Közös vásárlások',
         err: 'Nem sikerült betölteni. Frissítsd az oldalt.',
         items: 'Megvásárolt termékek', orders: 'Rendeléseid', view_gb: 'Közös vásárlás megnyitása',
-        until_ship: '{amount} hátra a zárásig és a szállításig ide: {place}', threshold_done: 'A közös vásárlás elérte a küszöböt.',
+        until_ship: '{amount} hátra a zárásig és a szállításig', threshold_done: 'A közös vásárlás elérte a küszöböt.',
         gb_status: 'Állapot:', your_total: 'Összesen nálad', remove: 'Eltávolítás', locked: 'Zárolva',
         remove_confirm: 'Eltávolítod ezt a tételt? A közös összeg csökken.', remove_err: 'Nem sikerült eltávolítani.',
         order_dot: 'Rendelés ·', no_lines: 'Nincs tétel (a rendelések frissülhettek).'
       },
       account: {
-        details: 'Adataid', first: 'Keresztnév', last: 'Vezetéknév', pickup: 'Átvételi hely', nationality: 'Állampolgárság',
+        details: 'Adataid', first: 'Keresztnév', last: 'Vezetéknév', nationality: 'Állampolgárság',
         save: 'Mentés', saving: 'Mentés...', saved: 'Elmentve.', save_err: 'Mentés sikertelen.', logout: 'Kijelentkezés'
       },
       login: {
@@ -265,7 +265,7 @@
       signup: {
         title: 'Fiók létrehozása', subtitle: 'Csatlakozz a Crowdcarthoz és spórolj a közös importon',
         first: 'Keresztnév', last: 'Vezetéknév', email: 'E-mail cím', password: 'Jelszó',
-        pickup: 'Átvételi hely', nationality: 'Állampolgárság', nat_placeholder: 'Válassz állampolgárságot',
+        nationality: 'Állampolgárság', nat_placeholder: 'Válassz állampolgárságot',
         submit: 'Fiók létrehozása', creating: 'Fiók létrehozása...', footer: 'Van már fiókod?', login_link: 'Belépés',
         success: 'Fiók létrehozva! Erősítsd meg az e-mailt, majd jelentkezz be.',
         err: 'Valami hiba történt. Próbáld újra.', ph_pass: 'Legalább 6 karakter', doc_title: 'Regisztráció — Crowdcart'
@@ -318,15 +318,15 @@
         view_all: 'Toate achizițiile grup', loading: 'Se încarcă...', empty: 'Nicio achiziție activă sau viitoare încă. Revino curând!'
       },
       how: {
-        title: 'Cum funcționează', subtitle: 'Patru pași de la alegerea comunității până la ridicare.',
+        title: 'Cum funcționează', subtitle: 'Patru pași de la alegerea comunității până la livrare.',
         s1t: 'Comunitatea alege produsele',
         s1p: 'Ascultăm comunitatea înainte de fiecare achiziție și selectăm produsele de care ai nevoie. Sugestii? Folosește <a href="contact.html?reason=product_request" class="step-desc-link">pagina de contact</a> pentru a cere produse la achizițiile viitoare.',
         s2t: 'Alătură-te achiziției grup',
         s2p: 'Ți-a plăcut ceva? Plasează comanda și alătură-te. Fiecare comandă aduce grupul mai aproape de pragul minim.',
         s3t: 'Prag minim atins',
-        s3p: 'După ce comunitatea atinge pragul, organizăm imediat transportul la punctul de ridicare. Distribuind achiziția cu prietenii, se poate umple mai repede.',
-        s4t: 'Ridică și savurează',
-        s4p: 'Când comanda e gata, vei primi o notificare cu detaliile de ridicare și termenul limită. Apoi savurează aromele de acasă alături de familie și prieteni.'
+        s3p: 'După ce comunitatea atinge pragul, închidem achiziția și organizăm livrarea cu PostNL. Distribuind achiziția cu prietenii, se poate umple mai repede.',
+        s4t: 'Livrare și savurează',
+        s4p: 'Când comanda ta este expediată, vei primi o notificare cu detaliile de urmărire. Apoi savurează aromele de acasă alături de familie și prieteni.'
       },
       about: {
         title: 'Despre Crowdcart',
@@ -362,7 +362,7 @@
       },
       gb_card: {
         view_details: 'Vezi detalii', threshold: 'Prag atins!',
-        until_ship: '{amount} până închidem și începem livrarea la {place}',
+        until_ship: '{amount} până închidem și începem livrarea',
         deadline_passed: 'Termen expirat', countdown: '{d}z {h}h {m}m {s}s rămase',
         contrib_one: '{n} a contribuit deja', contrib_many: '{n} au contribuit deja',
         contrib_more: 'încă {n} participanți', contrib_avatar: 'Participant',
@@ -378,9 +378,9 @@
         cart_locked: 'Comenzile se deblochează când se deschide achiziția grup. Poți vedea produsele mai jos.',
         not_open_yet: 'Această achiziție grup nu este încă deschisă pentru comenzi.',
         cart: 'Coșul tău', items: 'articole', item: 'articol', cart_empty: 'Coșul e gol. Adaugă produse!',
-        total: 'Total', place_order: 'Plasează comanda', placing: 'Se plasează...', placed: 'Comandă plasată',
+        subtotal: 'Subtotal', shipping_postnl: 'Livrare (PostNL)', total: 'Total', place_order: 'Plasează comanda', placing: 'Se plasează...', placed: 'Comandă plasată',
         not_found: 'Achiziția nu există', browse: 'Toate achizițiile grup',
-        until_ship: '{amount} până închidem și începem livrarea la {place}',
+        until_ship: '{amount} până închidem și începem livrarea',
         threshold_ok: 'Prag atins! Comenzile sunt în confirmare.',
         order_ok: 'Comandă plasată! Rămâne rezervată până se atinge pragul achiziției grup.',
         view_mine: 'Vezi în Crowdcartul meu', order_fail: 'Plasarea comenzii a eșuat.',
@@ -394,13 +394,13 @@
         empty_text: 'După ce plasezi o comandă, apare aici cu articolele și progresul.', browse: 'Vezi achizițiile grup',
         err: 'Nu s-au putut încărca datele. Reîmprospătează.',
         items: 'Produsele tale', orders: 'Comenzile tale', view_gb: 'Deschide achiziția',
-        until_ship: '{amount} până închidem și începem livrarea la {place}', threshold_done: 'Pragul acestei achiziții a fost atins.',
+        until_ship: '{amount} până închidem și începem livrarea', threshold_done: 'Pragul acestei achiziții a fost atins.',
         gb_status: 'Stare:', your_total: 'Totalul tău', remove: 'Elimină', locked: 'Blocat',
         remove_confirm: 'Elimini acest produs din comandă? Totalul grupului scade.', remove_err: 'Nu s-a putut elimina.',
         order_dot: 'Comandă ·', no_lines: 'Niciun articol (comenzile s-au putut actualiza).'
       },
       account: {
-        details: 'Datele tale', first: 'Prenume', last: 'Nume', pickup: 'Loc ridicare', nationality: 'Naționalitate',
+        details: 'Datele tale', first: 'Prenume', last: 'Nume', nationality: 'Naționalitate',
         save: 'Salvează', saving: 'Se salvează...', saved: 'Salvat.', save_err: 'Salvare eșuată.', logout: 'Deconectare'
       },
       login: {
@@ -411,7 +411,7 @@
       signup: {
         title: 'Creează cont', subtitle: 'Alătură-te Crowdcart și economisește la importul în grup',
         first: 'Prenume', last: 'Nume', email: 'Adresă e-mail', password: 'Parolă',
-        pickup: 'Loc ridicare', nationality: 'Naționalitate', nat_placeholder: 'Alege naționalitatea',
+        nationality: 'Naționalitate', nat_placeholder: 'Alege naționalitatea',
         submit: 'Creează cont', creating: 'Se creează contul...', footer: 'Ai deja cont?', login_link: 'Autentificare',
         success: 'Cont creat! Confirmă e-mailul, apoi autentifică-te.',
         err: 'Ceva nu a mers. Încearcă din nou.', ph_pass: 'Minim 6 caractere', doc_title: 'Înregistrare — Crowdcart'
@@ -464,15 +464,15 @@
         view_all: 'Всички групови поръчки', loading: 'Зареждане...', empty: 'Все още няма активни или предстоящи поръчки. Провери отново скоро!'
       },
       how: {
-        title: 'Как работи', subtitle: 'Четири стъпки от избора на общността до получаване.',
+        title: 'Как работи', subtitle: 'Четири стъпки от избора на общността до доставката.',
         s1t: 'Общността избира продуктите',
         s1p: 'Преди всяка групова поръчка слушаме общността и подбираме продуктите, които наистина искате. Имате предложение? Използвайте <a href="contact.html?reason=product_request" class="step-desc-link">страницата за контакт</a>, за да заявите продукти за бъдещи поръчки.',
         s2t: 'Присъединете се към груповата поръчка',
         s2p: 'Хареса ли ви нещо? Направете поръчка и се присъединете. Всяка поръчка доближава групата до минималната сума.',
         s3t: 'Достигнат е минимумът',
-        s3p: 'Щом общността достигне прага, веднага организираме транспорт до пункта за получаване. Споделете поръчката с приятели — така се пълни по-бързо.',
-        s4t: 'Вземете и се насладете',
-        s4p: 'Когато поръчката е готова, ще получите уведомление с подробности за получаване и краен срок. После е време за вкусовете от дома с близки и приятели.'
+        s3p: 'Щом общността достигне прага, затваряме поръчката и организираме доставка с PostNL. Споделете поръчката с приятели — така се пълни по-бързо.',
+        s4t: 'Доставка и наслада',
+        s4p: 'Когато поръчката ви бъде изпратена, ще получите уведомление с данни за проследяване. После е време за вкусовете от дома с близки и приятели.'
       },
       about: {
         title: 'За Crowdcart',
@@ -508,7 +508,7 @@
       },
       gb_card: {
         view_details: 'Детайли', threshold: 'Прагът е достигнат!',
-        until_ship: '{amount} до затваряне и изпращане до {place}',
+        until_ship: '{amount} до затваряне и изпращане',
         deadline_passed: 'Краен срок изтекъл', countdown: '{d}д {h}ч {m}м {s}с остават',
         contrib_one: '{n} вече е допринесъл', contrib_many: '{n} вече са допринесли',
         contrib_more: 'още {n} участници', contrib_avatar: 'Участник',
@@ -524,9 +524,9 @@
         cart_locked: 'Поръчките се отключват, когато груповата поръчка отвори. Можеш да разгледаш продуктите по-долу.',
         not_open_yet: 'Тази групова поръчка още не приема поръчки.',
         cart: 'Количка', items: 'артикула', item: 'артикул', cart_empty: 'Количката е празна. Добави продукти!',
-        total: 'Общо', place_order: 'Поръчай', placing: 'Поръчване...', placed: 'Поръчано',
+        subtotal: 'Междинна сума', shipping_postnl: 'Доставка (PostNL)', total: 'Общо', place_order: 'Поръчай', placing: 'Поръчване...', placed: 'Поръчано',
         not_found: 'Поръчката не съществува', browse: 'Всички групови поръчки',
-        until_ship: '{amount} до затваряне и изпращане до {place}',
+        until_ship: '{amount} до затваряне и изпращане',
         threshold_ok: 'Прагът е достигнат! Потвърждаваме поръчките.',
         order_ok: 'Поръчката е направена! Остава резервирана, докато груповата поръчка достигне прага.',
         view_mine: 'Виж в Моя Crowdcart', order_fail: 'Поръчката не успя.',
@@ -540,13 +540,13 @@
         empty_text: 'След като направиш поръчка, тя се появява тук с артикулите и напредъка.', browse: 'Групови поръчки',
         err: 'Неуспешно зареждане. Опресни страницата.',
         items: 'Твоите продукти', orders: 'Твоите поръчки', view_gb: 'Отвори груповата поръчка',
-        until_ship: '{amount} до затваряне и изпращане до {place}', threshold_done: 'Тази групова поръчка достигна прага.',
+        until_ship: '{amount} до затваряне и изпращане', threshold_done: 'Тази групова поръчка достигна прага.',
         gb_status: 'Статус:', your_total: 'Твоят общо', remove: 'Премахни', locked: 'Заключено',
         remove_confirm: 'Премахваш ли този продукт от поръчката? Общата сума намалява.', remove_err: 'Премахването не успя.',
         order_dot: 'Поръчка ·', no_lines: 'Няма редове (поръчките може да са обновени).'
       },
       account: {
-        details: 'Твоите данни', first: 'Име', last: 'Фамилия', pickup: 'Място за получаване', nationality: 'Националност',
+        details: 'Твоите данни', first: 'Име', last: 'Фамилия', nationality: 'Националност',
         save: 'Запази', saving: 'Запазване...', saved: 'Запазено.', save_err: 'Грешка при запазване.', logout: 'Изход'
       },
       login: {
@@ -557,7 +557,7 @@
       signup: {
         title: 'Създай акаунт', subtitle: 'Присъедини се към Crowdcart и спести при групов внос',
         first: 'Име', last: 'Фамилия', email: 'Имейл', password: 'Парола',
-        pickup: 'Място за получаване', nationality: 'Националност', nat_placeholder: 'Избери националност',
+        nationality: 'Националност', nat_placeholder: 'Избери националност',
         submit: 'Създай акаунт', creating: 'Създаване...', footer: 'Вече имаш акаунт?', login_link: 'Вход',
         success: 'Акаунтът е създаден! Потвърди имейла, след това влез.',
         err: 'Нещо се обърка. Опитай отново.', ph_pass: 'Поне 6 знака', doc_title: 'Регистрация — Crowdcart'

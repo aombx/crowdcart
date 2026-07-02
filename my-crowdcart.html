@@ -3,6 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://crowdcart.nl/my-crowdcart.html">
+  <link rel="icon" href="https://crowdcart.nl/favicon.ico" sizes="48x48" type="image/x-icon">
+  <link rel="icon" href="https://crowdcart.nl/favicon.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="https://crowdcart.nl/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="https://crowdcart.nl/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:site_name" content="Crowdcart">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_NL">
+  <meta property="og:url" content="https://crowdcart.nl/my-crowdcart.html">
+  <meta property="og:title" content="My Crowdcart — Crowdcart">
+  <meta property="og:description" content="View your Crowdcart group buy orders, items, and progress toward each import threshold.">
+  <meta property="og:image" content="https://crowdcart.nl/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crowdcart — Eastern European group imports in the Netherlands">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="My Crowdcart — Crowdcart">
+  <meta name="twitter:description" content="View your Crowdcart group buy orders, items, and progress toward each import threshold.">
+  <meta name="twitter:image" content="https://crowdcart.nl/og-image.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Crowdcart",
+    "url": "https://crowdcart.nl",
+    "logo": "https://crowdcart.nl/logo.png"
+  }
+  </script>
+  <script src="js/clarity.js"></script>
   <title data-i18n="meta.my_crowdcart_title">My Crowdcart — Crowdcart</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -195,9 +225,8 @@
             '</div>';
         }
 
-        var pickupMc = groupBuyPickupLocation(gb);
         var remainingHtml = remaining > 0
-          ? '<p class="urgency-text">' + pt('my.until_ship', { amount: formatEur(remaining), place: escapeHtml(pickupMc) }) + '</p>'
+          ? '<p class="urgency-text">' + pt('my.until_ship', { amount: formatEur(remaining) }) + '</p>'
           : '<p class="urgency-text" style="color:var(--color-success)">' + escapeHtml(pt('my.threshold_done')) + '</p>';
         var contributorsJoined = renderContributorStack(contributorBadge || null);
 
